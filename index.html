@@ -1,0 +1,3913 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PyWind — Utility-first CSS, compiled in pure Python</title>
+  <meta name="description" content="PyWind is a pure-Python rewrite of Tailwind CSS. Zero Node.js, zero binary downloads, native @layer CSS output, and sub-5ms incremental rebuilds for FastAPI, Django, Flask, and FastHTML.">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const saved = localStorage.getItem('color-scheme');
+      if (saved === 'light' || saved === 'dark') {
+        document.querySelector('meta[name="color-scheme"]').content = saved;
+      }
+    } catch {}
+  </script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d6e8a'/%3E%3Cpath d='M7 14c2.2-3.2 4.8-4.5 7.8-3.8 3.6.8 5.1 3.7 8.4 3.4 1.2-.1 2.2-.6 2.9-1.4-1.2 3.1-3.6 4.7-7.1 4.4-3.7-.3-5.2-3.4-8.4-3.3-1.4 0-2.6.6-3.6 1.7zm0 7.2c2.2-3.2 4.8-4.5 7.8-3.8 3.6.8 5.1 3.7 8.4 3.4 1.2-.1 2.2-.6 2.9-1.4-1.2 3.1-3.6 4.7-7.1 4.4-3.7-.3-5.2-3.4-8.4-3.3-1.4 0-2.6.6-3.6 1.7z' fill='%23f8f7f3'/%3E%3Ccircle cx='22.5' cy='10' r='2' fill='%23e8a848'/%3E%3C/svg%3E">
+  <style>
+    @layer reset, base, theme, layout, components, utilities;
+
+    @layer reset {
+      html {
+        box-sizing: border-box;
+        scroll-behavior: smooth;
+        scroll-padding-top: 5.5rem;
+        -webkit-text-size-adjust: 100%;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
+
+      body {
+        margin: 0;
+        min-block-size: 100dvb;
+      }
+
+      h1, h2, h3, h4, p, figure, blockquote, pre, ul, ol, dl, dd {
+        margin: 0;
+      }
+
+      ul, ol {
+        padding: 0;
+        list-style: none;
+      }
+
+      img, svg, canvas, video {
+        display: block;
+        max-inline-size: 100%;
+      }
+
+      button, input, textarea, select {
+        font: inherit;
+        color: inherit;
+      }
+
+      button {
+        cursor: pointer;
+      }
+
+      table {
+        border-collapse: separate;
+        border-spacing: 0;
+      }
+    }
+
+    @layer theme {
+      :root {
+        /* Raw palette tokens */
+        --pw-paper: #f7f6f1;
+        --pw-paper-elevated: #ffffff;
+        --pw-paper-sunken: #eeece4;
+        --pw-paper-header: rgba(247, 246, 241, 0.88);
+        --pw-ink-light: #13191e;
+        --pw-ink-muted-light: #47535e;
+        --pw-ink-subtle-light: #5c6873;
+        --pw-line-light: rgba(19, 25, 30, 0.14);
+        --pw-line-strong-light: rgba(19, 25, 30, 0.28);
+        --pw-teal-light: #0b6680;
+        --pw-teal-hover-light: #085065;
+        --pw-teal-soft-light: rgba(11, 102, 128, 0.09);
+        --pw-brass-light: #a15207;
+        --pw-brass-soft-light: rgba(161, 82, 7, 0.10);
+        --pw-good-light: #166534;
+        --pw-code-bg-light: #141a21;
+        --pw-code-fg-light: #edf2f6;
+        --pw-code-muted-light: #97a6b5;
+        --pw-code-line-light: rgba(237, 242, 246, 0.12);
+
+        --pw-night: #0d1217;
+        --pw-night-elevated: #141b22;
+        --pw-night-sunken: #090d11;
+        --pw-night-header: rgba(13, 18, 23, 0.88);
+        --pw-ink-dark: #edf1f4;
+        --pw-ink-muted-dark: #a6b4c2;
+        --pw-ink-subtle-dark: #8c9cab;
+        --pw-line-dark: rgba(237, 241, 244, 0.14);
+        --pw-line-strong-dark: rgba(237, 241, 244, 0.30);
+        --pw-teal-dark: #54c4e0;
+        --pw-teal-hover-dark: #74d3ea;
+        --pw-teal-soft-dark: rgba(84, 196, 224, 0.12);
+        --pw-brass-dark: #eab053;
+        --pw-brass-soft-dark: rgba(234, 176, 83, 0.13);
+        --pw-good-dark: #6ee7a0;
+        --pw-code-bg-dark: #090d11;
+        --pw-code-fg-dark: #edf2f6;
+        --pw-code-muted-dark: #8f9fb0;
+        --pw-code-line-dark: rgba(237, 242, 246, 0.13);
+
+        /* Default light semantic tokens (fallback for browsers without light-dark()) */
+        --bg: var(--pw-paper);
+        --bg-elevated: var(--pw-paper-elevated);
+        --bg-sunken: var(--pw-paper-sunken);
+        --bg-header: var(--pw-paper-header);
+        --ink: var(--pw-ink-light);
+        --ink-muted: var(--pw-ink-muted-light);
+        --ink-subtle: var(--pw-ink-subtle-light);
+        --line: var(--pw-line-light);
+        --line-strong: var(--pw-line-strong-light);
+        --accent: var(--pw-teal-light);
+        --accent-hover: var(--pw-teal-hover-light);
+        --accent-soft: var(--pw-teal-soft-light);
+        --accent-ink: #ffffff;
+        --brass: var(--pw-brass-light);
+        --brass-soft: var(--pw-brass-soft-light);
+        --good: var(--pw-good-light);
+        --code-bg: var(--pw-code-bg-light);
+        --code-fg: var(--pw-code-fg-light);
+        --code-muted: var(--pw-code-muted-light);
+        --code-line: var(--pw-code-line-light);
+        --shadow-sm: 0 1px 2px rgba(19, 25, 30, 0.06), 0 1px 1px rgba(19, 25, 30, 0.04);
+        --shadow-md: 0 10px 30px -14px rgba(19, 25, 30, 0.16), 0 2px 6px rgba(19, 25, 30, 0.05);
+        --shadow-lg: 0 24px 60px -24px rgba(19, 25, 30, 0.24), 0 6px 18px -6px rgba(19, 25, 30, 0.08);
+
+        /* Scrollbar fallback */
+        --sb-track: #ebe9e0;
+        --sb-thumb: #6f7882;
+
+        @media (prefers-color-scheme: dark) {
+          --bg: var(--pw-night);
+          --bg-elevated: var(--pw-night-elevated);
+          --bg-sunken: var(--pw-night-sunken);
+          --bg-header: var(--pw-night-header);
+          --ink: var(--pw-ink-dark);
+          --ink-muted: var(--pw-ink-muted-dark);
+          --ink-subtle: var(--pw-ink-subtle-dark);
+          --line: var(--pw-line-dark);
+          --line-strong: var(--pw-line-strong-dark);
+          --accent: var(--pw-teal-dark);
+          --accent-hover: var(--pw-teal-hover-dark);
+          --accent-soft: var(--pw-teal-soft-dark);
+          --accent-ink: #081217;
+          --brass: var(--pw-brass-dark);
+          --brass-soft: var(--pw-brass-soft-dark);
+          --good: var(--pw-good-dark);
+          --code-bg: var(--pw-code-bg-dark);
+          --code-fg: var(--pw-code-fg-dark);
+          --code-muted: var(--pw-code-muted-dark);
+          --code-line: var(--pw-code-line-dark);
+          --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+          --shadow-md: 0 12px 32px -14px rgba(0, 0, 0, 0.55), 0 2px 6px rgba(0, 0, 0, 0.25);
+          --shadow-lg: 0 24px 64px -24px rgba(0, 0, 0, 0.7), 0 6px 20px -6px rgba(0, 0, 0, 0.35);
+          --sb-track: #141b22;
+          --sb-thumb: #6e7d8c;
+        }
+
+        @supports (color: light-dark(white, black)) {
+          --bg: light-dark(var(--pw-paper), var(--pw-night));
+          --bg-elevated: light-dark(var(--pw-paper-elevated), var(--pw-night-elevated));
+          --bg-sunken: light-dark(var(--pw-paper-sunken), var(--pw-night-sunken));
+          --bg-header: light-dark(var(--pw-paper-header), var(--pw-night-header));
+          --ink: light-dark(var(--pw-ink-light), var(--pw-ink-dark));
+          --ink-muted: light-dark(var(--pw-ink-muted-light), var(--pw-ink-muted-dark));
+          --ink-subtle: light-dark(var(--pw-ink-subtle-light), var(--pw-ink-subtle-dark));
+          --line: light-dark(var(--pw-line-light), var(--pw-line-dark));
+          --line-strong: light-dark(var(--pw-line-strong-light), var(--pw-line-strong-dark));
+          --accent: light-dark(var(--pw-teal-light), var(--pw-teal-dark));
+          --accent-hover: light-dark(var(--pw-teal-hover-light), var(--pw-teal-hover-dark));
+          --accent-soft: light-dark(var(--pw-teal-soft-light), var(--pw-teal-soft-dark));
+          --accent-ink: light-dark(#ffffff, #081217);
+          --brass: light-dark(var(--pw-brass-light), var(--pw-brass-dark));
+          --brass-soft: light-dark(var(--pw-brass-soft-light), var(--pw-brass-soft-dark));
+          --good: light-dark(var(--pw-good-light), var(--pw-good-dark));
+          --code-bg: light-dark(var(--pw-code-bg-light), var(--pw-code-bg-dark));
+          --code-fg: light-dark(var(--pw-code-fg-light), var(--pw-code-fg-dark));
+          --code-muted: light-dark(var(--pw-code-muted-light), var(--pw-code-muted-dark));
+          --code-line: light-dark(var(--pw-code-line-light), var(--pw-code-line-dark));
+          --sb-track: light-dark(#ebe9e0, #141b22);
+          --sb-thumb: light-dark(#646f7a, #718293);
+        }
+
+        /* Typography & rhythm */
+        --font-sans: "Inter", "SF Pro Display", "Segoe UI Variable Display", "Aptos", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+        --font-mono: "JetBrains Mono", "SF Mono", "Cascadia Code", "Fira Code", ui-monospace, Menlo, Monaco, Consolas, monospace;
+
+        --radius-xs: 6px;
+        --radius-sm: 10px;
+        --radius-md: 14px;
+        --radius-lg: 20px;
+        --radius-full: 999px;
+
+        --container-max: 76rem;
+        --container-pad: clamp(1.125rem, 0.7rem + 2vw, 2.5rem);
+        --section-gap: clamp(4.25rem, 2.8rem + 4.5vw, 7rem);
+
+        color-scheme: light dark;
+        accent-color: var(--accent);
+        scrollbar-color: var(--sb-thumb) var(--sb-track);
+
+        &:has(> head > meta[name="color-scheme"][content="dark"]) {
+          color-scheme: dark;
+          --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+          --shadow-md: 0 12px 32px -14px rgba(0, 0, 0, 0.55), 0 2px 6px rgba(0, 0, 0, 0.25);
+          --shadow-lg: 0 24px 64px -24px rgba(0, 0, 0, 0.7), 0 6px 20px -6px rgba(0, 0, 0, 0.35);
+        }
+
+        &:has(> head > meta[name="color-scheme"][content="light"]) {
+          color-scheme: light;
+          --shadow-sm: 0 1px 2px rgba(19, 25, 30, 0.06), 0 1px 1px rgba(19, 25, 30, 0.04);
+          --shadow-md: 0 10px 30px -14px rgba(19, 25, 30, 0.16), 0 2px 6px rgba(19, 25, 30, 0.05);
+          --shadow-lg: 0 24px 60px -24px rgba(19, 25, 30, 0.24), 0 6px 18px -6px rgba(19, 25, 30, 0.08);
+        }
+      }
+
+      /* Code syntax tokens (always rendered on dark terminal surface) */
+      .code-surface {
+        --syn-kw: #7cd4ec;
+        --syn-fn: #f2be6b;
+        --syn-str: #98dda8;
+        --syn-num: #f4a482;
+        --syn-com: #8b9bad;
+        --syn-prop: #a9d9e8;
+        --syn-sel: #f2be6b;
+        --syn-at: #e5989b;
+        --syn-punc: #a0b0c0;
+        color-scheme: dark;
+        background-color: var(--code-bg);
+        color: var(--code-fg);
+      }
+
+      @supports not (scrollbar-color: auto) {
+        html, .code-scroll, .table-wrapper {
+          scrollbar-width: auto;
+        }
+        html::-webkit-scrollbar, .code-scroll::-webkit-scrollbar, .table-wrapper::-webkit-scrollbar {
+          width: 10px;
+          height: 10px;
+        }
+        html::-webkit-scrollbar-thumb, .code-scroll::-webkit-scrollbar-thumb, .table-wrapper::-webkit-scrollbar-thumb {
+          background: var(--sb-thumb);
+          border-radius: 999px;
+        }
+        html::-webkit-scrollbar-track, .code-scroll::-webkit-scrollbar-track, .table-wrapper::-webkit-scrollbar-track {
+          background: var(--sb-track);
+        }
+      }
+
+      @media (forced-colors: active) {
+        :root {
+          --line: CanvasText;
+          --line-strong: CanvasText;
+          --accent: LinkText;
+          --accent-ink: Canvas;
+          --brass: Highlight;
+        }
+      }
+    }
+
+    @layer base {
+      body {
+        font-family: var(--font-sans);
+        font-size: 1rem;
+        line-height: 1.62;
+        color: var(--ink);
+        background-color: var(--bg);
+        /* Tactile fine paper grain texture, zero external assets */
+        background-image:
+          radial-gradient(ellipse 90% 55% at 15% -5%, var(--accent-soft), transparent 58%),
+          radial-gradient(ellipse 70% 45% at 92% 4%, var(--brass-soft), transparent 52%),
+          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.028'/%3E%3C/svg%3E");
+        background-repeat: no-repeat, no-repeat, repeat;
+        background-size: 100% 54rem, 100% 48rem, 160px 160px;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+      }
+
+      h1, h2, h3, h4 {
+        text-wrap: balance;
+        line-height: 1.12;
+        letter-spacing: -0.028em;
+        font-weight: 680;
+        color: var(--ink);
+      }
+
+      h1 {
+        font-size: clamp(2.35rem, 1.3rem + 3.8vw, 4.4rem);
+        letter-spacing: -0.04em;
+        line-height: 1.03;
+        font-weight: 730;
+      }
+
+      h2 {
+        font-size: clamp(1.75rem, 1.25rem + 1.8vw, 2.75rem);
+        letter-spacing: -0.03em;
+        line-height: 1.1;
+      }
+
+      h3 {
+        font-size: clamp(1.1rem, 1rem + 0.35vw, 1.3rem);
+        letter-spacing: -0.018em;
+        line-height: 1.28;
+        font-weight: 640;
+      }
+
+      p {
+        text-wrap: pretty;
+      }
+
+      a:any-link {
+        color: var(--accent);
+        text-underline-offset: 0.22em;
+      }
+
+      code, pre, kbd, samp {
+        font-family: var(--font-mono);
+      }
+
+      :where(p, li, td, summary) > code {
+        font-size: 0.875em;
+        padding: 0.12em 0.38em;
+        border-radius: 5px;
+        background: var(--bg-sunken);
+        border: 1px solid var(--line);
+        color: var(--ink);
+      }
+
+      ::selection {
+        background: var(--accent-soft);
+        color: var(--ink);
+      }
+
+      :where(a:any-link, button, summary, input, textarea, [tabindex="0"], [tabindex="-1"]):focus-visible {
+        outline: 2.5px solid var(--accent);
+        outline-offset: 3px;
+      }
+
+      main section:focus {
+        outline: none;
+      }
+    }
+
+    @layer layout {
+      .container {
+        inline-size: min(100% - 2 * var(--container-pad), var(--container-max));
+        margin-inline: auto;
+      }
+
+      .section {
+        padding-block: var(--section-gap);
+        border-block-start: 1px solid var(--line);
+      }
+
+      .section-head {
+        display: grid;
+        gap: 0.9rem;
+        max-inline-size: 44rem;
+        margin-block-end: clamp(2rem, 1.4rem + 2vw, 3.25rem);
+      }
+
+      .section-kicker {
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        font-weight: 560;
+        text-transform: uppercase;
+        letter-spacing: 0.09em;
+        color: var(--accent);
+      }
+
+      .section-lead {
+        font-size: clamp(1rem, 0.95rem + 0.3vw, 1.15rem);
+        line-height: 1.62;
+        color: var(--ink-muted);
+        max-inline-size: 62ch;
+      }
+
+      .visually-hidden:where(:not(:focus-within, :active)) {
+        position: absolute !important;
+        clip-path: inset(50%) !important;
+        overflow: hidden !important;
+        width: 1px !important;
+        height: 1px !important;
+        margin: -1px !important;
+        padding: 0 !important;
+        border: 0 !important;
+        white-space: nowrap !important;
+      }
+
+      .skip-link:focus-visible {
+        position: fixed;
+        inset-block-start: 0.75rem;
+        inset-inline-start: 0.75rem;
+        z-index: 999;
+        padding: 0.65rem 1rem;
+        border-radius: var(--radius-xs);
+        background: var(--ink);
+        color: var(--bg);
+        text-decoration: none;
+        font-weight: 600;
+      }
+    }
+
+    @layer components {
+      /* ==================== HEADER & RESPONSIVE NAVBAR ==================== */
+      .site-header {
+        position: sticky;
+        inset-block-start: 0;
+        z-index: 100;
+        border-block-end: 1px solid transparent;
+        background-color: transparent;
+        transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      }
+
+      .site-header.is-scrolled {
+        background-color: var(--bg-header);
+        border-block-end-color: var(--line);
+        -webkit-backdrop-filter: blur(14px) saturate(1.2);
+        backdrop-filter: blur(14px) saturate(1.2);
+        box-shadow: var(--shadow-sm);
+      }
+
+      @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+        @keyframes header-condense {
+          from {
+            padding-block: 1.05rem;
+          }
+          to {
+            padding-block: 0.6rem;
+          }
+        }
+        @media (prefers-reduced-motion: no-preference) {
+          .site-header .header-inner {
+            animation: header-condense auto linear both;
+            animation-timeline: scroll(block root);
+            animation-range: 0px 96px;
+          }
+        }
+      }
+
+      .header-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding-block: 0.85rem;
+        transition: padding-block 0.2s ease;
+      }
+
+      .site-header.is-measuring * {
+        transition: none !important;
+      }
+
+      .header-inner > * {
+        flex-shrink: 0;
+        white-space: nowrap;
+      }
+
+      .site-logo {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.55rem;
+        text-decoration: none;
+        color: var(--ink);
+        font-weight: 760;
+        font-size: 1.12rem;
+        letter-spacing: -0.03em;
+        min-block-size: 2.25rem;
+      }
+
+      .site-logo:any-link {
+        color: var(--ink);
+      }
+
+      .site-logo svg {
+        inline-size: 1.65rem;
+        block-size: 1.65rem;
+        flex-shrink: 0;
+      }
+
+      .logo-tag {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        font-weight: 500;
+        color: var(--ink-subtle);
+        padding-inline-start: 0.45rem;
+        border-inline-start: 1px solid var(--line-strong);
+      }
+
+      .header-right {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .mobile-cta-item {
+        margin-block-start: 0.25rem;
+        padding-block-start: 0.35rem;
+        border-block-start: 1px solid var(--line);
+      }
+
+      .site-header.is-wide .mobile-cta-item {
+        display: none;
+      }
+
+      .site-header:not(.is-wide) .header-cta {
+        display: none;
+      }
+
+      @media (max-width: 34rem) {
+        .site-header .logo-tag {
+          display: none;
+        }
+      }
+
+      .site-nav {
+        display: flex;
+        align-items: center;
+        scroll-target-group: auto;
+      }
+
+      .menu-button {
+        anchor-name: --pw-menu-btn;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        min-block-size: 2.35rem;
+        padding: 0.4rem 0.8rem;
+        border-radius: var(--radius-xs);
+        border: 1px solid var(--line-strong);
+        background: var(--bg-elevated);
+        color: var(--ink);
+        font-size: 0.875rem;
+        font-weight: 550;
+      }
+
+      .menu-button:hover {
+        background: var(--bg-sunken);
+      }
+
+      /* Collapsed mobile popover menu */
+      .site-menu {
+        position: fixed;
+        inset: auto;
+        inset-block-start: 4.5rem;
+        inset-block-start: anchor(--pw-menu-btn bottom);
+        inset-inline-end: var(--container-pad);
+        inline-size: min(82dvw, 19rem);
+        max-inline-size: calc(100dvw - 2rem);
+        block-size: fit-content;
+        max-block-size: calc(100dvh - 5.5rem);
+        margin-block-start: 0.45rem;
+        padding: 0.6rem;
+        border-radius: var(--radius-md);
+        border: 1px solid var(--line-strong);
+        background: var(--bg-elevated);
+        box-shadow: var(--shadow-lg);
+        overflow: auto;
+      }
+
+      @supports not selector(:popover-open) {
+        .site-menu[popover]:not(.\:popover-open) {
+          display: none;
+        }
+      }
+
+      .site-menu:is(:popover-open, .\:popover-open) {
+        display: grid;
+        gap: 0.15rem;
+      }
+
+      .site-menu a {
+        position: relative;
+        display: flex;
+        align-items: center;
+        min-block-size: 2.4rem;
+        padding: 0.4rem 0.75rem;
+        border-radius: var(--radius-xs);
+        text-decoration: none;
+        color: var(--ink-muted);
+        font-size: 0.92rem;
+        font-weight: 520;
+        transition: color 0.15s ease, background-color 0.15s ease;
+      }
+
+      .site-menu a:hover {
+        color: var(--ink);
+        background: var(--bg-sunken);
+      }
+
+      .site-menu a.is-active {
+        color: var(--ink);
+        font-weight: 620;
+      }
+
+      .site-menu a.is-active::after {
+        content: "";
+        position: absolute;
+        inset-inline: 0.75rem;
+        inset-block-end: 0.2rem;
+        border-block-end: 2px solid var(--accent);
+      }
+
+      .site-header.is-wide .menu-button {
+        display: none;
+      }
+
+      .site-header.is-wide .site-menu {
+        position: static;
+        display: flex;
+        align-items: center;
+        gap: 0.2rem;
+        inline-size: auto;
+        max-inline-size: none;
+        block-size: auto;
+        max-block-size: none;
+        overflow: visible;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        box-shadow: none;
+      }
+
+      .site-header.is-wide .site-menu::backdrop {
+        display: none;
+      }
+
+      .site-header.is-wide .site-menu a {
+        min-block-size: 2.2rem;
+        padding: 0.35rem 0.65rem;
+        font-size: 0.88rem;
+      }
+
+      .site-header.is-wide .site-menu a.is-active::after {
+        inset-inline: 0.65rem;
+        inset-block-end: 0.12rem;
+      }
+
+      /* Theme toggle: 2-state persistent developer-site control */
+      .theme-toggle {
+        display: inline-grid;
+        place-items: center;
+        min-inline-size: 2.35rem;
+        min-block-size: 2.35rem;
+        padding: 0.4rem;
+        border-radius: var(--radius-xs);
+        border: 1px solid var(--line);
+        background: var(--bg-elevated);
+        color: var(--ink);
+        transition: background-color 0.15s ease, border-color 0.15s ease;
+      }
+
+      .theme-toggle:hover {
+        background: var(--bg-sunken);
+        border-color: var(--line-strong);
+      }
+
+      .theme-toggle .icon-to-light { display: none; }
+      .theme-toggle .icon-to-dark { display: block; }
+
+      :root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-toggle .icon-to-light {
+        display: block;
+      }
+      :root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-toggle .icon-to-dark {
+        display: none;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root:has(> head > meta[name="color-scheme"][content="light dark"]) .theme-toggle .icon-to-light {
+          display: block;
+        }
+        :root:has(> head > meta[name="color-scheme"][content="light dark"]) .theme-toggle .icon-to-dark {
+          display: none;
+        }
+      }
+
+      /* ==================== BUTTONS ==================== */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.48rem;
+        min-block-size: 2.5rem;
+        padding: 0.55rem 1.05rem;
+        border-radius: var(--radius-xs);
+        border: 1px solid transparent;
+        font-size: 0.9rem;
+        font-weight: 590;
+        text-decoration: none;
+        white-space: nowrap;
+        transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.14s ease, color 0.16s ease;
+      }
+
+      .btn:active:not(:disabled) {
+        transform: translateY(1px);
+      }
+
+      .btn-sm {
+        min-block-size: 2.25rem;
+        padding: 0.35rem 0.85rem;
+        font-size: 0.84rem;
+      }
+
+      .btn-primary {
+        background: var(--accent);
+        color: var(--accent-ink);
+        border-color: var(--accent);
+      }
+
+      .btn-primary:any-link {
+        color: var(--accent-ink);
+      }
+
+      .btn-primary:hover:not(:disabled) {
+        background: var(--accent-hover);
+        border-color: var(--accent-hover);
+      }
+
+      .btn-secondary {
+        background: var(--bg-elevated);
+        color: var(--ink);
+        border-color: var(--line-strong);
+      }
+
+      .btn-secondary:any-link {
+        color: var(--ink);
+      }
+
+      .btn-secondary:hover:not(:disabled) {
+        background: var(--bg-sunken);
+      }
+
+      .btn-ghost {
+        background: transparent;
+        color: var(--ink-muted);
+        border-color: transparent;
+      }
+
+      .btn-ghost:hover:not(:disabled) {
+        color: var(--ink);
+        background: var(--bg-sunken);
+      }
+
+      @media (pointer: coarse) {
+        .btn, .menu-button, .theme-toggle, .copy-button {
+          min-block-size: 2.75rem;
+          min-inline-size: 2.75rem;
+        }
+      }
+
+      /* ==================== COPY BUTTON ==================== */
+      .copy {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        flex-shrink: 0;
+      }
+
+      .copy-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.35rem;
+        min-inline-size: 2.1rem;
+        min-block-size: 2.1rem;
+        padding: 0.35rem 0.55rem;
+        border-radius: var(--radius-xs);
+        border: 1px solid var(--code-line);
+        background: rgba(255, 255, 255, 0.06);
+        color: var(--code-fg);
+        font-size: 0.78rem;
+        font-weight: 520;
+        transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+      }
+
+      .copy-button.on-light {
+        border-color: var(--line-strong);
+        background: var(--bg-elevated);
+        color: var(--ink);
+      }
+
+      .copy-button:hover {
+        background: rgba(255, 255, 255, 0.14);
+        border-color: rgba(255, 255, 255, 0.28);
+      }
+
+      .copy-button.on-light:hover {
+        background: var(--bg-sunken);
+        border-color: var(--ink-subtle);
+      }
+
+      .copy-button .icon-check { display: none; }
+      .copy-button[data-copied] .icon-copy { display: none; }
+      .copy-button[data-copied] .icon-check { display: block; color: var(--good); }
+      .code-surface .copy-button[data-copied] .icon-check { color: #7ee7a8; }
+
+      .code-card-head .copy-tip,
+      .pg-css-inner > .copy .copy-tip {
+        inset-block-end: auto;
+        inset-block-start: calc(100% + 0.35rem);
+      }
+
+      .copy-tip {
+        position: absolute;
+        inset-block-end: calc(100% + 0.4rem);
+        inset-inline-end: 0;
+        padding: 0.24rem 0.5rem;
+        border-radius: 5px;
+        background: var(--ink);
+        color: var(--bg);
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        font-weight: 560;
+        white-space: nowrap;
+        pointer-events: none;
+        opacity: 0;
+        transform: translateY(3px);
+        transition: opacity 0.16s ease, transform 0.16s ease;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .copy-tip {
+          transform: none;
+        }
+      }
+
+      .copy-button:is([data-copied], [data-failed]) + .copy-tip {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Repeated copyable code blocks: overlay reveal on hover/focus */
+      .copyable {
+        display: flex;
+        align-items: start;
+        gap: 0.5rem;
+      }
+      .copyable .copy { order: 1; }
+      .copyable pre { flex: 1; min-inline-size: 0; }
+
+      @media (hover: hover) {
+        .copyable {
+          display: block;
+          position: relative;
+        }
+        .copyable .copy {
+          position: absolute;
+          inset-block-start: 0.65rem;
+          inset-inline-end: 0.65rem;
+          z-index: 2;
+        }
+        .copyable .copy-button {
+          opacity: 0.72;
+          background: rgba(15, 22, 29, 0.92);
+        }
+        .copyable:hover .copy-button,
+        .copyable:focus-within .copy-button,
+        .copyable .copy-button:focus-visible,
+        .copyable .copy-button[data-copied],
+        .copyable .copy-button[data-failed] {
+          opacity: 1;
+        }
+      }
+
+      /* ==================== HERO ==================== */
+      .hero {
+        padding-block: clamp(2.5rem, 1.4rem + 4vw, 5.25rem) clamp(3rem, 2rem + 3vw, 4.75rem);
+      }
+
+      .hero-grid {
+        display: grid;
+        gap: clamp(2.25rem, 1.5rem + 3vw, 3.75rem);
+        align-items: center;
+      }
+
+      @media (min-width: 60rem) {
+        .hero-grid {
+          grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+        }
+      }
+
+      .hero-copy {
+        display: grid;
+        gap: 1.35rem;
+        min-inline-size: 0;
+      }
+
+      .hero-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        font-family: var(--font-mono);
+        font-size: 0.8rem;
+        font-weight: 560;
+        letter-spacing: 0.04em;
+        color: var(--ink-muted);
+      }
+
+      .hero-eyebrow .ver {
+        color: var(--brass);
+        font-weight: 650;
+      }
+
+      .hero-lead {
+        font-size: clamp(1.05rem, 0.98rem + 0.35vw, 1.2rem);
+        line-height: 1.6;
+        color: var(--ink-muted);
+        max-inline-size: 52ch;
+      }
+
+      .install-strip {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.45rem 0.55rem;
+        max-inline-size: 30rem;
+        inline-size: 100%;
+        box-sizing: border-box;
+        padding: 0.45rem 0.5rem 0.45rem 0.9rem;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--code-line);
+        box-shadow: var(--shadow-md);
+      }
+
+      @media (max-width: 30rem) {
+        .install-strip .install-tabs {
+          flex-basis: 100%;
+          justify-content: flex-start;
+        }
+      }
+
+      .install-strip .pm-prompt {
+        color: var(--syn-com);
+        user-select: none;
+        font-family: var(--font-mono);
+        font-size: 0.88rem;
+      }
+
+      .install-strip code {
+        flex: 1;
+        min-inline-size: 0;
+        font-size: 0.9rem;
+        color: var(--code-fg);
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+
+      .install-tabs {
+        display: inline-flex;
+        gap: 0.1rem;
+        padding: 0.18rem;
+        border-radius: var(--radius-xs);
+        background: rgba(255, 255, 255, 0.07);
+      }
+
+      .install-tab {
+        padding: 0.22rem 0.5rem;
+        border: 0;
+        border-radius: 4px;
+        background: transparent;
+        color: var(--code-muted);
+        font-family: var(--font-mono);
+        font-size: 0.74rem;
+        font-weight: 560;
+      }
+
+      .install-tab[aria-selected="true"] {
+        background: rgba(255, 255, 255, 0.16);
+        color: var(--code-fg);
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.75rem;
+        padding-block-start: 0.2rem;
+      }
+
+      .hero-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem 1.4rem;
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        color: var(--ink-subtle);
+        padding-block-start: 0.2rem;
+      }
+
+      /* Hero interactive mini-compiler frame */
+      .compiler-stage {
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--line-strong);
+        background: var(--bg-elevated);
+        box-shadow: var(--shadow-lg);
+        overflow: clip;
+        min-inline-size: 0;
+        max-inline-size: 100%;
+      }
+
+      #hero-sandbox {
+        inline-size: 100%;
+        min-inline-size: 0;
+        display: grid;
+        place-items: center;
+      }
+
+      #hero-sandbox > * {
+        box-sizing: border-box;
+        max-inline-size: 100%;
+      }
+
+      .stage-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        padding: 0.65rem 0.9rem;
+        background: var(--bg-sunken);
+        border-block-end: 1px solid var(--line);
+      }
+
+      .stage-title {
+        font-family: var(--font-mono);
+        font-size: 0.76rem;
+        font-weight: 600;
+        color: var(--ink-muted);
+      }
+
+      .preset-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.3rem;
+      }
+
+      .preset-btn {
+        padding: 0.25rem 0.58rem;
+        border-radius: 5px;
+        border: 1px solid transparent;
+        background: transparent;
+        color: var(--ink-muted);
+        font-family: var(--font-mono);
+        font-size: 0.74rem;
+        font-weight: 560;
+      }
+
+      .preset-btn:hover {
+        color: var(--ink);
+        background: var(--bg-elevated);
+      }
+
+      .preset-btn[aria-pressed="true"] {
+        background: var(--bg-elevated);
+        color: var(--accent);
+        border-color: var(--line-strong);
+        box-shadow: var(--shadow-sm);
+      }
+
+      .hero-preview-area {
+        padding: clamp(1.35rem, 1rem + 1.5vw, 2rem);
+        min-block-size: 13.5rem;
+        display: grid;
+        place-items: center;
+        background-color: var(--bg-elevated);
+        background-image: radial-gradient(var(--line) 1px, transparent 1px);
+        background-size: 18px 18px;
+        transition: background-color 0.2s ease;
+      }
+
+      .hero-preview-area.preview-dark {
+        background-color: #0e141b;
+        background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+      }
+
+      .stage-code {
+        border-block-start: 1px solid var(--code-line);
+        min-inline-size: 0;
+        max-inline-size: 100%;
+      }
+
+      .stage-code-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.48rem 0.9rem;
+        border-block-end: 1px solid var(--code-line);
+        font-family: var(--font-mono);
+        font-size: 0.73rem;
+        color: var(--code-muted);
+      }
+
+      .stage-code-head .timing {
+        color: #7ee7a8;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .stage-code pre {
+        margin: 0;
+        padding: 0.95rem 1.05rem;
+        overflow-x: auto;
+        font-size: 0.78rem;
+        line-height: 1.58;
+        max-block-size: 12rem;
+      }
+
+      /* ==================== METRICS STRIP ==================== */
+      .metrics-band {
+        border-block-start: 1px solid var(--line);
+        background: var(--bg-sunken);
+      }
+
+      .metrics-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+      }
+
+      .metric-cell {
+        padding: 1.5rem 1.25rem;
+        display: grid;
+        gap: 0.25rem;
+        border-inline-end: 1px solid var(--line);
+      }
+
+      .metric-cell:last-child {
+        border-inline-end: 0;
+      }
+
+      @media (max-width: 52rem) {
+        .metric-cell {
+          border-inline-end: 0;
+          border-block-end: 1px solid var(--line);
+          padding-inline: 0;
+        }
+        .metric-cell:last-child {
+          border-block-end: 0;
+        }
+      }
+
+      .metric-val {
+        font-size: clamp(1.55rem, 1.25rem + 1vw, 2.05rem);
+        font-weight: 720;
+        letter-spacing: -0.03em;
+        color: var(--ink);
+        font-variant-numeric: tabular-nums;
+        line-height: 1.1;
+      }
+
+      .metric-label {
+        font-size: 0.85rem;
+        color: var(--ink-muted);
+      }
+
+      /* ==================== INTERACTIVE PLAYGROUND ==================== */
+      .playground-shell {
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--line-strong);
+        background: var(--bg-elevated);
+        box-shadow: var(--shadow-md);
+        overflow: clip;
+        display: grid;
+      }
+
+      @media (min-width: 58rem) {
+        .playground-shell {
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+        }
+      }
+
+      .pg-editor {
+        display: flex;
+        flex-direction: column;
+        min-inline-size: 0;
+        border-block-end: 1px solid var(--line);
+      }
+
+      @media (min-width: 58rem) {
+        .pg-editor {
+          border-block-end: 0;
+          border-inline-end: 1px solid var(--line);
+        }
+      }
+
+      .pg-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        padding: 0.7rem 1rem;
+        background: var(--bg-sunken);
+        border-block-end: 1px solid var(--line);
+      }
+
+      .pg-label {
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: var(--ink);
+      }
+
+      .pg-textarea {
+        inline-size: 100%;
+        box-sizing: border-box;
+        min-block-size: 6.5rem;
+        padding: 0.95rem 1rem;
+        border: 0;
+        resize: vertical;
+        background: var(--code-bg);
+        color: var(--code-fg);
+        font-family: var(--font-mono);
+        font-size: 0.85rem;
+        line-height: 1.6;
+      }
+
+      .pg-textarea:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: -2px;
+      }
+
+      .pg-tokens {
+        padding: 0.95rem 1rem 1.1rem;
+        display: grid;
+        gap: 0.75rem;
+        border-block-start: 1px solid var(--line);
+      }
+
+      .token-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.35rem;
+      }
+
+      .token-group-label {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        color: var(--ink-subtle);
+        min-inline-size: 4.5rem;
+      }
+
+      .token-chip {
+        padding: 0.24rem 0.55rem;
+        border-radius: 5px;
+        border: 1px solid var(--line-strong);
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--font-mono);
+        font-size: 0.73rem;
+        transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+      }
+
+      .token-chip:hover {
+        background: var(--accent-soft);
+        border-color: var(--accent);
+      }
+
+      .token-chip[aria-pressed="true"] {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: var(--accent-ink);
+      }
+
+      .pg-output {
+        display: flex;
+        flex-direction: column;
+        min-inline-size: 0;
+      }
+
+      .pg-controls {
+        display: flex;
+        align-items: center;
+        gap: 0.45rem;
+      }
+
+      .pg-toggle {
+        padding: 0.24rem 0.55rem;
+        border-radius: 5px;
+        border: 1px solid var(--line-strong);
+        background: var(--bg-elevated);
+        color: var(--ink-muted);
+        font-family: var(--font-mono);
+        font-size: 0.73rem;
+      }
+
+      .pg-toggle[aria-pressed="true"] {
+        color: var(--accent);
+        border-color: var(--accent);
+        background: var(--accent-soft);
+      }
+
+      .pg-preview-wrap {
+        flex: 1;
+        padding: 1.5rem;
+        min-block-size: 16rem;
+        display: grid;
+        place-items: center;
+        background-color: var(--bg);
+        background-image: radial-gradient(var(--line) 1px, transparent 1px);
+        background-size: 16px 16px;
+        transition: background-color 0.2s ease;
+      }
+
+      .pg-preview-wrap.preview-dark {
+        background-color: #0e141b;
+        background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+      }
+
+      .pg-viewport {
+        inline-size: 100%;
+        max-inline-size: 100%;
+        transition: max-inline-size 0.22s ease;
+        display: grid;
+        place-items: center;
+      }
+
+      .pg-viewport.is-mobile {
+        max-inline-size: 20rem;
+      }
+
+      .pg-css-inner {
+        position: relative;
+        min-block-size: 16rem;
+        max-block-size: 22rem;
+        min-inline-size: 0;
+        max-inline-size: 100%;
+        display: flex;
+        flex-direction: column;
+        overflow: clip;
+      }
+
+      .pg-css-inner pre {
+        flex: 1;
+        min-inline-size: 0;
+        max-inline-size: 100%;
+        overflow: auto;
+        padding: 1.1rem 1.2rem;
+        padding-inline-end: 3.25rem;
+        font-size: 0.82rem;
+        line-height: 1.6;
+        margin: 0;
+        box-sizing: border-box;
+      }
+
+      .pg-css-inner pre code.is-minified {
+        white-space: pre-wrap;
+        word-break: break-all;
+      }
+
+      .pg-css-inner > .copy {
+        position: absolute;
+        inset-block-start: 0.65rem;
+        inset-inline-end: 0.65rem;
+        z-index: 3;
+      }
+
+      .pg-footer-meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        padding: 0.55rem 1rem;
+        border-block-start: 1px solid var(--line);
+        background: var(--bg-sunken);
+        font-family: var(--font-mono);
+        font-size: 0.74rem;
+        color: var(--ink-subtle);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .pg-note-warn {
+        color: var(--brass);
+      }
+
+      /* ==================== ACCESSIBLE TABS ==================== */
+      .tablist {
+        display: flex;
+        gap: 0.25rem;
+        overflow-x: auto;
+        scroll-snap-type: inline proximity;
+        border-block-end: 1px solid var(--line);
+      }
+
+      .tablist [role="tab"],
+      .tablist button {
+        position: relative;
+        flex: none;
+        scroll-snap-align: start;
+        padding: 0.65rem 0.95rem;
+        border: 0;
+        background: transparent;
+        color: var(--ink-muted);
+        font-size: 0.88rem;
+        font-weight: 560;
+        white-space: nowrap;
+        transition: color 0.15s ease;
+      }
+
+      .tablist button:hover {
+        color: var(--ink);
+      }
+
+      .tablist button[aria-selected="true"] {
+        color: var(--accent);
+      }
+
+      .tablist button[aria-selected="true"]::after {
+        content: "";
+        position: absolute;
+        inset-inline: 0.35rem;
+        inset-block-end: 0;
+        border-block-end: 2.5px solid var(--accent);
+      }
+
+      .tablist.compact button {
+        padding: 0.5rem 0.75rem;
+        font-size: 0.8rem;
+      }
+
+      /* Keep hidden=until-found clean without border/padding bleed */
+      .tab-panel-stack {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        min-inline-size: 0;
+      }
+
+      .tab-panel-stack > [role="tabpanel"] {
+        grid-area: 1 / 1;
+        min-inline-size: 0;
+        max-inline-size: 100%;
+      }
+
+      /* ==================== FRAMEWORK SHOWCASE ==================== */
+      .fw-frame {
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--line-strong);
+        background: var(--bg-elevated);
+        box-shadow: var(--shadow-md);
+        overflow: clip;
+      }
+
+      .fw-header {
+        padding-inline: 0.75rem;
+        background: var(--bg-sunken);
+      }
+
+      .fw-panel-grid {
+        display: grid;
+        gap: 1.5rem;
+        padding: clamp(1.25rem, 1rem + 1.5vw, 2rem);
+        align-items: start;
+      }
+
+      @media (min-width: 56rem) {
+        .fw-panel-grid {
+          grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+        }
+      }
+
+      .fw-desc {
+        display: grid;
+        gap: 0.9rem;
+      }
+
+      .fw-points {
+        display: grid;
+        gap: 0.5rem;
+        color: var(--ink-muted);
+        font-size: 0.93rem;
+      }
+
+      .fw-points li {
+        padding-inline-start: 1.2rem;
+        position: relative;
+      }
+
+      .fw-points li::before {
+        content: "";
+        position: absolute;
+        inset-inline-start: 0;
+        inset-block-start: 0.62em;
+        inline-size: 0.45rem;
+        block-size: 0.45rem;
+        border-radius: 2px;
+        background: var(--accent);
+      }
+
+      .code-card {
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--code-line);
+        overflow: clip;
+        min-inline-size: 0;
+      }
+
+      .code-card-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        padding: 0.42rem 0.55rem 0.42rem 0.9rem;
+        border-block-end: 1px solid var(--code-line);
+        font-family: var(--font-mono);
+        font-size: 0.76rem;
+        color: var(--code-muted);
+      }
+
+      .code-card-meta {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.65rem;
+        flex-shrink: 0;
+      }
+
+      .code-card pre {
+        padding: 1.05rem 1.15rem;
+        overflow-x: auto;
+        font-size: 0.82rem;
+        line-height: 1.62;
+      }
+
+      /* ==================== ARCHITECTURE PIPELINE ==================== */
+      .arch-diagram {
+        margin-block-end: 2.25rem;
+        padding: clamp(1rem, 0.7rem + 1.5vw, 1.75rem);
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--line);
+        background: var(--bg-elevated);
+        box-shadow: var(--shadow-sm);
+        overflow-x: auto;
+      }
+
+      .arch-diagram svg {
+        inline-size: 100%;
+        min-inline-size: 40rem;
+        block-size: auto;
+      }
+
+      .pipeline-steps {
+        display: grid;
+        gap: 1.75rem;
+        grid-template-columns: repeat(auto-fit, minmax(16.5rem, 1fr));
+      }
+
+      .pipeline-step {
+        display: grid;
+        gap: 0.55rem;
+        padding-block-start: 1.25rem;
+        border-block-start: 2px solid var(--line-strong);
+      }
+
+      .pipeline-step:hover {
+        border-block-start-color: var(--accent);
+      }
+
+      .step-num {
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        font-weight: 650;
+        color: var(--brass);
+      }
+
+      .pipeline-step p {
+        color: var(--ink-muted);
+        font-size: 0.94rem;
+      }
+
+      /* ==================== RESPONSIVE COMPARISON TABLE ==================== */
+      .table-wrapper {
+        overflow: auto;
+        max-inline-size: 100%;
+        border-radius: var(--radius-md);
+        border: 1px solid var(--line-strong);
+        background: var(--bg-elevated);
+        box-shadow: var(--shadow-sm);
+        container-type: inline-size;
+      }
+
+      .cmp-table {
+        inline-size: 100%;
+        font-size: 0.9rem;
+        text-align: start;
+      }
+
+      .cmp-table caption {
+        caption-side: top;
+        text-align: start;
+        padding: 0.85rem 1.15rem;
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        color: var(--ink-subtle);
+        border-block-end: 1px solid var(--line);
+        background: var(--bg-sunken);
+      }
+
+      .cmp-table thead {
+        position: sticky;
+        inset-block-start: 0;
+        z-index: 2;
+      }
+
+      .cmp-table th,
+      .cmp-table td {
+        padding: 0.85rem 1.15rem;
+        border-block-end: 1px solid var(--line);
+        vertical-align: middle;
+        text-align: start;
+      }
+
+      .cmp-table tbody tr:last-child th,
+      .cmp-table tbody tr:last-child td {
+        border-block-end: 0;
+      }
+
+      .cmp-table thead th {
+        background: var(--bg-sunken);
+        color: var(--ink);
+        font-weight: 660;
+        white-space: nowrap;
+      }
+
+      .cmp-table thead th.col-pywind {
+        color: var(--accent);
+        background: var(--accent-soft);
+      }
+
+      .cmp-table tbody th {
+        position: sticky;
+        inset-inline-start: 0;
+        z-index: 1;
+        background: var(--bg-elevated);
+        font-weight: 590;
+        color: var(--ink);
+        white-space: nowrap;
+      }
+
+      .cmp-table tbody td.col-pywind {
+        background: var(--accent-soft);
+        font-weight: 580;
+        color: var(--ink);
+      }
+
+      .status-mark {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        white-space: nowrap;
+      }
+
+      .status-yes {
+        color: var(--good);
+        font-weight: 620;
+      }
+
+      .status-mid {
+        color: var(--brass);
+      }
+
+      .status-no {
+        color: var(--ink-subtle);
+      }
+
+      @container (width < 40rem) {
+        .cmp-table, .cmp-table thead, .cmp-table tbody, .cmp-table tr, .cmp-table th, .cmp-table td {
+          display: block;
+        }
+        .cmp-table thead {
+          display: none;
+        }
+        .cmp-table caption {
+          display: block;
+        }
+        .cmp-table tr {
+          border-block-end: 1px solid var(--line-strong);
+          padding-block: 0.4rem;
+        }
+        .cmp-table tr:last-child {
+          border-block-end: 0;
+        }
+        .cmp-table tbody th {
+          position: static;
+          background: var(--bg-sunken);
+          padding: 0.55rem 1rem;
+          font-size: 0.88rem;
+          border-block-end: 1px solid var(--line);
+        }
+        .cmp-table td {
+          display: flex;
+          justify-content: space-between;
+          gap: 1rem;
+          padding: 0.5rem 1rem;
+          border-block-end: 1px solid var(--line);
+        }
+        .cmp-table td:last-child {
+          border-block-end: 0;
+        }
+        .cmp-table td::before {
+          content: attr(data-col) ": ";
+          font-weight: 600;
+          color: var(--ink-muted);
+          font-size: 0.82rem;
+        }
+      }
+
+      /* Benchmark horizontal bars */
+      .bench-grid {
+        display: grid;
+        gap: 1.5rem;
+        margin-block-start: 2rem;
+      }
+
+      @media (min-width: 52rem) {
+        .bench-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      .bench-panel {
+        padding: 1.35rem 1.4rem;
+        border-radius: var(--radius-md);
+        border: 1px solid var(--line);
+        background: var(--bg-elevated);
+        display: grid;
+        gap: 1rem;
+      }
+
+      .bench-panel h3 {
+        font-size: 1rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 0.5rem;
+      }
+
+      .bench-unit {
+        font-family: var(--font-mono);
+        font-size: 0.74rem;
+        font-weight: 500;
+        color: var(--ink-subtle);
+      }
+
+      .bench-row {
+        display: grid;
+        gap: 0.35rem;
+      }
+
+      .bench-meta {
+        display: flex;
+        justify-content: space-between;
+        gap: 0.5rem;
+        font-size: 0.86rem;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .bench-track {
+        block-size: 0.65rem;
+        border-radius: 4px;
+        background: var(--bg-sunken);
+        overflow: clip;
+        border: 1px solid var(--line);
+      }
+
+      .bench-fill {
+        block-size: 100%;
+        inline-size: var(--pct, 0%);
+        background: var(--ink-subtle);
+        border-radius: 3px;
+        transition: inline-size 0.6s ease;
+      }
+
+      .bench-fill.is-pywind {
+        background: var(--accent);
+      }
+
+      .bench-fill.is-alt {
+        background: var(--brass);
+      }
+
+      .bench-note {
+        font-size: 0.79rem;
+        color: var(--ink-subtle);
+        margin-block-start: 0.85rem;
+      }
+
+      /* ==================== FEATURES GRID ==================== */
+      .features-grid {
+        display: grid;
+        gap: 0;
+        border-block-start: 1px solid var(--line);
+        border-inline-start: 1px solid var(--line);
+        border-radius: var(--radius-md);
+        overflow: clip;
+      }
+
+      @media (min-width: 40rem) {
+        .features-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (min-width: 60rem) {
+        .features-grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+      }
+
+      .feature-item {
+        padding: clamp(1.35rem, 1.1rem + 1vw, 1.9rem);
+        border-inline-end: 1px solid var(--line);
+        border-block-end: 1px solid var(--line);
+        background: var(--bg-elevated);
+        display: grid;
+        gap: 0.55rem;
+        align-content: start;
+      }
+
+      .feature-tag {
+        font-family: var(--font-mono);
+        font-size: 0.74rem;
+        color: var(--accent);
+        font-weight: 560;
+      }
+
+      .feature-item p {
+        color: var(--ink-muted);
+        font-size: 0.93rem;
+        line-height: 1.58;
+      }
+
+      /* ==================== INSTALL & ACCORDIONS ==================== */
+      .install-layout {
+        display: grid;
+        gap: 2rem;
+        align-items: start;
+      }
+
+      @media (min-width: 56rem) {
+        .install-layout {
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+        }
+      }
+
+      .install-card {
+        display: grid;
+        gap: 1.1rem;
+      }
+
+      .accordion-group {
+        border-radius: var(--radius-md);
+        border: 1px solid var(--line-strong);
+        background: var(--bg-elevated);
+        overflow: clip;
+      }
+
+      .accordion-group details:not(:last-child) {
+        border-block-end: 1px solid var(--line);
+      }
+
+      .accordion-group summary {
+        list-style: none;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 1rem 1.2rem;
+        font-weight: 600;
+        font-size: 0.95rem;
+        cursor: pointer;
+        user-select: none;
+        transition: background-color 0.15s ease;
+      }
+
+      .accordion-group summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .accordion-group summary:hover {
+        background: var(--bg-sunken);
+      }
+
+      .summary-text {
+        flex: 1;
+        min-inline-size: 0;
+        text-align: start;
+      }
+
+      .accordion-group summary::after {
+        content: "+";
+        font-family: var(--font-mono);
+        font-size: 1.15rem;
+        font-weight: 500;
+        color: var(--accent);
+        flex-shrink: 0;
+        line-height: 1;
+        transition: transform 0.18s ease;
+      }
+
+      .accordion-group details[open] summary::after {
+        content: "−";
+      }
+
+      .accordion-body {
+        padding: 0 1.2rem 1.15rem;
+        color: var(--ink-muted);
+        font-size: 0.93rem;
+        line-height: 1.62;
+        display: grid;
+        gap: 0.65rem;
+      }
+
+      .faq-wrap {
+        max-inline-size: 52rem;
+      }
+
+      /* ==================== CTA & FOOTER ==================== */
+      .cta-band {
+        padding-block: clamp(3.5rem, 2.5rem + 3vw, 5.5rem);
+        border-block-start: 1px solid var(--line);
+        background: var(--bg-sunken);
+      }
+
+      .cta-inner {
+        display: grid;
+        gap: 1.35rem;
+        max-inline-size: 46rem;
+      }
+
+      .cta-inner p {
+        color: var(--ink-muted);
+        font-size: 1.05rem;
+      }
+
+      .site-footer {
+        border-block-start: 1px solid var(--line);
+        padding-block: 2.5rem;
+        font-size: 0.87rem;
+        color: var(--ink-muted);
+      }
+
+      .footer-inner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.25rem 2rem;
+      }
+
+      .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem 1.35rem;
+      }
+
+      .footer-links a:any-link {
+        color: var(--ink-muted);
+        text-decoration: none;
+      }
+
+      .footer-links a:hover {
+        color: var(--ink);
+        text-decoration: underline;
+      }
+
+      .footer-note {
+        inline-size: 100%;
+        padding-block-start: 1.15rem;
+        border-block-start: 1px solid var(--line);
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 0.5rem 1.5rem;
+        font-size: 0.8rem;
+        color: var(--ink-subtle);
+      }
+
+      /* ==================== NATIVE DIALOG ==================== */
+      dialog.pw-dialog {
+        max-inline-size: min(38rem, calc(100dvw - 2rem));
+        inline-size: 100%;
+        padding: 0;
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--line-strong);
+        background: var(--bg-elevated);
+        color: var(--ink);
+        box-shadow: var(--shadow-lg);
+      }
+
+      dialog.pw-dialog::backdrop {
+        background: rgba(10, 14, 19, 0.58);
+        -webkit-backdrop-filter: blur(4px);
+        backdrop-filter: blur(4px);
+      }
+
+      .dialog-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 1.1rem 1.35rem;
+        border-block-end: 1px solid var(--line);
+        background: var(--bg-sunken);
+      }
+
+      .dialog-head h2 {
+        font-size: 1.15rem;
+        letter-spacing: -0.02em;
+      }
+
+      .dialog-body {
+        padding: 1.35rem;
+        display: grid;
+        gap: 1rem;
+        font-size: 0.93rem;
+        color: var(--ink-muted);
+      }
+
+      .dialog-list {
+        display: grid;
+        gap: 0.6rem;
+      }
+
+      .dialog-list li {
+        padding-inline-start: 1rem;
+        position: relative;
+      }
+
+      .dialog-list li::before {
+        content: "·";
+        position: absolute;
+        inset-inline-start: 0.15rem;
+        color: var(--accent);
+        font-weight: 700;
+      }
+
+      .dialog-foot {
+        display: flex;
+        justify-content: flex-end;
+        gap: 0.6rem;
+        padding: 0.95rem 1.35rem;
+        border-block-start: 1px solid var(--line);
+        background: var(--bg-sunken);
+      }
+
+      /* ==================== SCROLL ENTRY REVEALS ==================== */
+      @media (prefers-reduced-motion: no-preference) {
+        @supports ((animation-timeline: view()) and (animation-range: entry)) {
+          @keyframes pw-reveal {
+            from {
+              opacity: 0.01;
+              transform: translateY(18px);
+            }
+            to {
+              opacity: 1;
+              transform: translateY(0);
+            }
+          }
+
+          .reveal {
+            animation: pw-reveal auto ease-out backwards;
+            animation-timeline: view();
+            animation-range: entry 0% entry 32%;
+          }
+        }
+      }
+
+      /* Fallback JS reveal state */
+      .reveal-fallback {
+        opacity: 0;
+        transform: translateY(16px);
+        transition: opacity 0.45s ease-out, transform 0.45s ease-out;
+      }
+      .reveal-fallback.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Syntax token helpers */
+      .tk-kw { color: var(--syn-kw); }
+      .tk-fn { color: var(--syn-fn); }
+      .tk-str { color: var(--syn-str); }
+      .tk-num { color: var(--syn-num); }
+      .tk-com { color: var(--syn-com); font-style: italic; }
+      .tk-prop { color: var(--syn-prop); }
+      .tk-sel { color: var(--syn-sel); }
+      .tk-at { color: var(--syn-at); }
+      .tk-punc { color: var(--syn-punc); }
+    }
+  </style>
+  <style id="pw-hero-compiled"></style>
+  <style id="pw-pg-compiled"></style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner" id="header-inner">
+      <a class="site-logo" href="#top" aria-label="PyWind home">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="var(--accent)"></rect>
+          <path d="M6.5 14.2c2.2-3.2 4.8-4.5 7.9-3.8 3.6.8 5.2 3.7 8.5 3.4 1.2-.1 2.2-.6 2.9-1.4-1.2 3.1-3.6 4.7-7.2 4.4-3.7-.3-5.2-3.4-8.5-3.3-1.4 0-2.6.6-3.6 1.7zm0 7.1c2.2-3.2 4.8-4.5 7.9-3.8 3.6.8 5.2 3.7 8.5 3.4 1.2-.1 2.2-.6 2.9-1.4-1.2 3.1-3.6 4.7-7.2 4.4-3.7-.3-5.2-3.4-8.5-3.3-1.4 0-2.6.6-3.6 1.7z" fill="var(--accent-ink)"></path>
+          <circle cx="22.8" cy="9.6" r="2.1" fill="var(--brass)"></circle>
+        </svg>
+        <span>PyWind</span>
+        <span class="logo-tag">v0.9</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button
+          class="menu-button"
+          type="button"
+          popovertarget="site-menu"
+          popovertargetaction="toggle"
+          aria-controls="site-menu"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+          <span>Menu</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="#playground">Playground</a></li>
+          <li><a href="#frameworks">Integrations</a></li>
+          <li><a href="#architecture">How it works</a></li>
+          <li><a href="#benchmarks">Benchmarks</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li class="mobile-cta-item"><a href="#install">Get Started</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-right">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle color theme">
+          <svg class="icon-to-dark" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="icon-to-light" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <line x1="12" y1="2" x2="12" y2="4.5"></line>
+            <line x1="12" y1="19.5" x2="12" y2="22"></line>
+            <line x1="4.93" y1="4.93" x2="6.7" y2="6.7"></line>
+            <line x1="17.3" y1="17.3" x2="19.07" y2="19.07"></line>
+            <line x1="2" y1="12" x2="4.5" y2="12"></line>
+            <line x1="19.5" y1="12" x2="22" y2="12"></line>
+            <line x1="4.93" y1="19.07" x2="6.7" y2="17.3"></line>
+            <line x1="17.3" y1="6.7" x2="19.07" y2="4.93"></line>
+          </svg>
+        </button>
+        <a class="btn btn-primary btn-sm header-cta" href="#install">Get Started</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ==================== HERO ==================== -->
+    <section class="hero" id="main-content" tabindex="-1">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-eyebrow">
+            <span>PURE PYTHON · TAILWIND V4 GRAMMAR</span>
+            <span class="ver">v0.9.4</span>
+          </div>
+
+          <h1>Utility-first CSS, compiled in pure Python.</h1>
+
+          <p class="hero-lead">
+            Skip <code>node_modules</code>, Docker sidecars, and 140 MB standalone binary downloads.
+            PyWind scans your Jinja, Django, Flask, and FastHTML templates directly from Python and emits clean, layered CSS in milliseconds.
+          </p>
+
+          <div class="install-strip code-surface" role="group" aria-label="Install PyWind command">
+            <div class="install-tabs" role="tablist" aria-label="Package manager">
+              <button type="button" class="install-tab" role="tab" aria-selected="true" data-pm="pip">pip</button>
+              <button type="button" class="install-tab" role="tab" aria-selected="false" data-pm="uv">uv</button>
+              <button type="button" class="install-tab" role="tab" aria-selected="false" data-pm="poetry">poetry</button>
+            </div>
+            <span class="pm-prompt" aria-hidden="true">$</span>
+            <code id="hero-install-cmd">pip install pywind</code>
+            <span class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="hero-install-cmd" aria-label="Copy install command">
+                <svg class="icon-copy" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                <svg class="icon-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              </button>
+              <span class="copy-tip" role="status"></span>
+            </span>
+          </div>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#playground">Try Live Playground</a>
+            <button type="button" class="btn btn-secondary" id="open-spec-btn">Release Spec &amp; Notes</button>
+          </div>
+
+          <div class="hero-meta">
+            <span>Python 3.11+</span>
+            <span>MIT License</span>
+            <span>Zero runtime C/Node deps</span>
+            <span>Includes <code>tw_merge()</code></span>
+          </div>
+        </div>
+
+        <!-- Hero Interactive Mini-Compiler -->
+        <div class="compiler-stage" aria-label="Live PyWind compiler preview">
+          <div class="stage-bar">
+            <span class="stage-title">preview.html → app.css</span>
+            <div class="preset-group" role="group" aria-label="Component presets">
+              <button type="button" class="preset-btn" data-hero-preset="deploy" aria-pressed="true">Deploy Card</button>
+              <button type="button" class="preset-btn" data-hero-preset="notice" aria-pressed="false">Alert</button>
+              <button type="button" class="preset-btn" data-hero-preset="pricing" aria-pressed="false">Pricing</button>
+            </div>
+          </div>
+
+          <div class="hero-preview-area" id="hero-preview-area">
+            <div id="hero-sandbox"></div>
+          </div>
+
+          <div class="stage-code code-surface">
+            <div class="stage-code-head">
+              <span>compiled via <code>pywind.compile()</code></span>
+              <span class="timing" id="hero-compile-stats">14 utilities · 1.1 ms</span>
+            </div>
+            <pre role="region" aria-label="Compiled hero CSS output" tabindex="0" class="code-scroll"><code id="hero-css-out"></code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== METRICS STRIP ==================== -->
+    <div class="metrics-band">
+      <div class="container">
+        <dl class="metrics-grid">
+          <div class="metric-cell">
+            <dt class="metric-label">Node.js or npm binaries required</dt>
+            <dd class="metric-val">0</dd>
+          </div>
+          <div class="metric-cell">
+            <dt class="metric-label">Pure-Python wheel size</dt>
+            <dd class="metric-val">180 KB</dd>
+          </div>
+          <div class="metric-cell">
+            <dt class="metric-label">Median incremental rebuild</dt>
+            <dd class="metric-val">4.2 ms</dd>
+          </div>
+          <div class="metric-cell">
+            <dt class="metric-label">Native CSS cascade layer output</dt>
+            <dd class="metric-val">@layer</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+
+    <!-- ==================== PLAYGROUND ==================== -->
+    <section class="section" id="playground" tabindex="-1">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">Interactive Compiler</span>
+          <h2>Edit utility classes. Watch CSS compile live.</h2>
+          <p class="section-lead">
+            PyWind supports Tailwind v4 utility names, responsive and state modifiers (<code>hover:</code>, <code>dark:</code>, <code>md:</code>), and arbitrary values like <code>bg-[#0b6680]</code>. Type classes directly or toggle tokens below.
+          </p>
+        </div>
+
+        <div class="playground-shell reveal">
+          <div class="pg-editor">
+            <div class="pg-bar">
+              <label for="pg-class-input" class="pg-label">class="…"</label>
+              <div class="pg-controls">
+                <button type="button" class="pg-toggle" id="pg-reset-btn">Reset</button>
+              </div>
+            </div>
+
+            <textarea
+              id="pg-class-input"
+              class="pg-textarea"
+              spellcheck="false"
+              aria-describedby="pg-editor-hint"
+            >flex flex-col gap-3 p-6 bg-white dark:bg-slate-900 border rounded-xl shadow-md max-w-sm</textarea>
+            <span id="pg-editor-hint" class="visually-hidden">Space-separated utility classes compiled live into scoped CSS below.</span>
+
+            <div class="pg-tokens" aria-label="Quick toggle utility tokens">
+              <div class="token-row">
+                <span class="token-group-label">Surface</span>
+                <button type="button" class="token-chip" data-group="bg" data-tok="bg-white">bg-white</button>
+                <button type="button" class="token-chip" data-group="bg" data-tok="bg-teal-700">bg-teal-700</button>
+                <button type="button" class="token-chip" data-group="bg" data-tok="bg-slate-900">bg-slate-900</button>
+                <button type="button" class="token-chip" data-group="bg" data-tok="bg-amber-50">bg-amber-50</button>
+              </div>
+              <div class="token-row">
+                <span class="token-group-label">Text</span>
+                <button type="button" class="token-chip" data-group="text-color" data-tok="text-slate-900">text-slate-900</button>
+                <button type="button" class="token-chip" data-group="text-color" data-tok="text-white">text-white</button>
+                <button type="button" class="token-chip" data-group="text-color" data-tok="text-teal-700">text-teal-700</button>
+                <button type="button" class="token-chip" data-group="text-color" data-tok="text-amber-800">text-amber-800</button>
+              </div>
+              <div class="token-row">
+                <span class="token-group-label">Padding</span>
+                <button type="button" class="token-chip" data-group="pad" data-tok="p-4">p-4</button>
+                <button type="button" class="token-chip" data-group="pad" data-tok="p-6">p-6</button>
+                <button type="button" class="token-chip" data-group="pad" data-tok="p-8">p-8</button>
+                <button type="button" class="token-chip" data-group="pad" data-tok="p-[26px]">p-[26px]</button>
+              </div>
+              <div class="token-row">
+                <span class="token-group-label">Radius</span>
+                <button type="button" class="token-chip" data-group="radius" data-tok="rounded-none">rounded-none</button>
+                <button type="button" class="token-chip" data-group="radius" data-tok="rounded-lg">rounded-lg</button>
+                <button type="button" class="token-chip" data-group="radius" data-tok="rounded-xl">rounded-xl</button>
+                <button type="button" class="token-chip" data-group="radius" data-tok="rounded-3xl">rounded-3xl</button>
+              </div>
+              <div class="token-row">
+                <span class="token-group-label">Effects</span>
+                <button type="button" class="token-chip" data-tok="border">border</button>
+                <button type="button" class="token-chip" data-group="shadow" data-tok="shadow-sm">shadow-sm</button>
+                <button type="button" class="token-chip" data-group="shadow" data-tok="shadow-md">shadow-md</button>
+                <button type="button" class="token-chip" data-group="shadow" data-tok="shadow-xl">shadow-xl</button>
+                <button type="button" class="token-chip" data-tok="hover:scale-105">hover:scale-105</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="pg-output">
+            <div class="pg-bar">
+              <div class="tablist compact" data-tabs="pg" focusgroup="tablist nomemory" role="tablist" aria-label="Playground output view" style="border-block-end:0;">
+                <button type="button" role="tab" id="pg-tab-preview" aria-selected="true" focusgroupstart>Preview</button>
+                <button type="button" role="tab" id="pg-tab-css" aria-selected="false">Generated CSS</button>
+              </div>
+
+              <div class="pg-controls">
+                <button type="button" class="pg-toggle" id="pg-dark-toggle" aria-pressed="false">Dark preview</button>
+                <button type="button" class="pg-toggle" id="pg-mobile-toggle" aria-pressed="false">Mobile</button>
+                <button type="button" class="pg-toggle" id="pg-minify-toggle" aria-pressed="false">Minify</button>
+              </div>
+            </div>
+
+            <div class="tab-panel-stack" style="flex:1;">
+              <div role="tabpanel" aria-labelledby="pg-tab-preview" data-panel="pg" tabindex="0">
+                <div class="pg-preview-wrap" id="pg-preview-wrap">
+                  <div class="pg-viewport" id="pg-viewport">
+                    <div id="pg-sandbox">
+                      <div class="pw-card-target" id="pg-target">
+                        <div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;">
+                          <span style="font-family:var(--font-mono);font-size:0.75rem;opacity:0.78;">pyproject.toml</span>
+                          <span style="font-family:var(--font-mono);font-size:0.72rem;padding:0.15rem 0.45rem;border-radius:999px;border:1px solid currentColor;opacity:0.85;">pure python</span>
+                        </div>
+                        <div style="font-weight:680;font-size:1.15rem;letter-spacing:-0.02em;">Zero-Node CSS pipeline</div>
+                        <div style="font-size:0.9rem;opacity:0.82;line-height:1.5;">
+                          Compiled directly from your Python templates into deterministic <code>@layer utilities</code> output.
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div role="tabpanel" aria-labelledby="pg-tab-css" data-panel="pg" hidden="until-found">
+                <div class="pg-css-inner code-surface">
+                  <span class="copy">
+                    <button type="button" class="copy-button" command="--copy" commandfor="pg-css-code" aria-label="Copy generated CSS">
+                      <svg class="icon-copy" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                      <svg class="icon-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </button>
+                    <span class="copy-tip" role="status"></span>
+                  </span>
+                  <pre role="region" aria-label="Generated playground CSS" tabindex="0" class="code-scroll"><code id="pg-css-code"></code></pre>
+                </div>
+              </div>
+            </div>
+
+            <div class="pg-footer-meta">
+              <span id="pg-stats">0 rules compiled</span>
+              <span id="pg-unknown"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FRAMEWORKS ==================== -->
+    <section class="section" id="frameworks" tabindex="-1">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">Python Ecosystem</span>
+          <h2>One process. Every Python web framework.</h2>
+          <p class="section-lead">
+            Drop PyWind into your existing ASGI, WSGI, or static-site build. Run development auto-rebuilds right inside your web server—no second terminal running a watcher.
+          </p>
+        </div>
+
+        <div class="fw-frame reveal">
+          <div class="fw-header">
+            <div class="tablist" data-tabs="fw" focusgroup="tablist nomemory" role="tablist" aria-label="Python framework integrations">
+              <button type="button" role="tab" id="fw-tab-fastapi" aria-selected="true" focusgroupstart>FastAPI + Jinja2</button>
+              <button type="button" role="tab" id="fw-tab-django" aria-selected="false">Django</button>
+              <button type="button" role="tab" id="fw-tab-flask" aria-selected="false">Flask</button>
+              <button type="button" role="tab" id="fw-tab-fasthtml" aria-selected="false">FastHTML</button>
+              <button type="button" role="tab" id="fw-tab-cli" aria-selected="false">CLI / CI</button>
+            </div>
+          </div>
+
+          <div class="tab-panel-stack">
+            <!-- FastAPI -->
+            <div role="tabpanel" aria-labelledby="fw-tab-fastapi" data-panel="fw" tabindex="0">
+              <div class="fw-panel-grid">
+                <div class="fw-desc">
+                  <h3>Mount PyWind as ASGI middleware</h3>
+                  <p style="color:var(--ink-muted);font-size:0.95rem;">
+                    Serve freshly compiled CSS at <code>/static/pywind.css</code> during local dev with automatic ETag caching, and emit a hashed static asset in production builds.
+                  </p>
+                  <ul class="fw-points">
+                    <li>Scans <code>templates/**/*.html</code> and <code>app/**/*.py</code></li>
+                    <li>No subprocess calls or background Node daemon</li>
+                    <li>Works seamlessly with HTMX partial responses</li>
+                  </ul>
+                </div>
+                <div class="code-card code-surface">
+                  <div class="code-card-head"><span>app/main.py</span><span class="code-card-meta"><span>Python</span><span class="copy">
+                    <button type="button" class="copy-button" command="--copy" commandfor="code-fastapi" aria-label="Copy FastAPI integration code">
+                      <svg class="icon-copy" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                      <svg class="icon-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </button>
+                    <span class="copy-tip" role="status"></span>
+                  </span></span></div>
+                  <pre tabindex="0" class="code-scroll"><code id="code-fastapi"><span class="tk-kw">from</span> fastapi <span class="tk-kw">import</span> FastAPI, Request
+<span class="tk-kw">from</span> fastapi.templating <span class="tk-kw">import</span> Jinja2Templates
+<span class="tk-kw">from</span> pywind.asgi <span class="tk-kw">import</span> PyWindMiddleware
+
+app = <span class="tk-fn">FastAPI</span>()
+app.<span class="tk-fn">add_middleware</span>(
+    PyWindMiddleware,
+    sources=[<span class="tk-str">"templates/**/*.html"</span>, <span class="tk-str">"app/**/*.py"</span>],
+    route=<span class="tk-str">"/static/pywind.css"</span>,
+    input_css=<span class="tk-str">"styles/input.css"</span>,
+    minify=<span class="tk-kw">False</span>,  <span class="tk-com"># auto-enabled when ENV=prod</span>
+)
+
+templates = <span class="tk-fn">Jinja2Templates</span>(directory=<span class="tk-str">"templates"</span>)
+
+<span class="tk-at">@app.get</span>(<span class="tk-str">"/"</span>)
+<span class="tk-kw">async def</span> <span class="tk-fn">home</span>(request: Request):
+    <span class="tk-kw">return</span> templates.<span class="tk-fn">TemplateResponse</span>(
+        request, <span class="tk-str">"index.html"</span>, {<span class="tk-str">"title"</span>: <span class="tk-str">"PyWind"</span>}
+    )</code></pre>
+                </div>
+              </div>
+            </div>
+
+            <!-- Django -->
+            <div role="tabpanel" aria-labelledby="fw-tab-django" data-panel="fw" hidden="until-found">
+              <div class="fw-panel-grid">
+                <div class="fw-desc">
+                  <h3>First-class Django staticfiles support</h3>
+                  <p style="color:var(--ink-muted);font-size:0.95rem;">
+                    Add <code>"pywind.django"</code> to <code>INSTALLED_APPS</code> and drop <code>{% pywind_css %}</code> into your base template. <code>collectstatic</code> compiles and fingerprints automatically.
+                  </p>
+                  <ul class="fw-points">
+                    <li>Discovers classes across every app's <code>templates/</code> directory</li>
+                    <li>Parses Python widget <code>attrs={"class": "..."}</code> dicts</li>
+                    <li>Compatible with WhiteNoise and ManifestStaticFilesStorage</li>
+                  </ul>
+                </div>
+                <div class="code-card code-surface">
+                  <div class="code-card-head"><span>config/settings.py &amp; base.html</span><span class="code-card-meta"><span>Python</span><span class="copy">
+                    <button type="button" class="copy-button" command="--copy" commandfor="code-django" aria-label="Copy Django integration code">
+                      <svg class="icon-copy" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                      <svg class="icon-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </button>
+                    <span class="copy-tip" role="status"></span>
+                  </span></span></div>
+                  <pre tabindex="0" class="code-scroll"><code id="code-django"><span class="tk-com"># settings.py</span>
+INSTALLED_APPS = [
+    <span class="tk-str">"django.contrib.staticfiles"</span>,
+    <span class="tk-str">"pywind.django"</span>,
+    <span class="tk-str">"storefront"</span>,
+]
+
+PYWIND = {
+    <span class="tk-str">"INPUT"</span>: BASE_DIR / <span class="tk-str">"styles/app.css"</span>,
+    <span class="tk-str">"OUTPUT"</span>: <span class="tk-str">"css/pywind.css"</span>,
+    <span class="tk-str">"SOURCES"</span>: [<span class="tk-str">"*/templates/**/*.html"</span>, <span class="tk-str">"*/forms.py"</span>],
+}
+
+<span class="tk-com"># templates/base.html</span>
+<span class="tk-sel">{% load pywind %}</span>
+&lt;head&gt;
+  <span class="tk-sel">{% pywind_css %}</span>
+&lt;/head&gt;</code></pre>
+                </div>
+              </div>
+            </div>
+
+            <!-- Flask -->
+            <div role="tabpanel" aria-labelledby="fw-tab-flask" data-panel="fw" hidden="until-found">
+              <div class="fw-panel-grid">
+                <div class="fw-desc">
+                  <h3>One Flask command, live styles</h3>
+                  <p style="color:var(--ink-muted);font-size:0.95rem;">
+                    Initialize <code>PyWind(app)</code> once and keep working with <code>flask run --debug</code>. Changes to Jinja templates trigger an in-memory rebuild on the very next request.
+                  </p>
+                  <ul class="fw-points">
+                    <li>Zero extra terminals or Procfile watcher entries</li>
+                    <li>Built-in Jinja global <code>tw_merge()</code> helper</li>
+                    <li>Registers <code>flask pywind build</code> CLI command</li>
+                  </ul>
+                </div>
+                <div class="code-card code-surface">
+                  <div class="code-card-head"><span>app.py</span><span class="code-card-meta"><span>Python</span><span class="copy">
+                    <button type="button" class="copy-button" command="--copy" commandfor="code-flask" aria-label="Copy Flask integration code">
+                      <svg class="icon-copy" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                      <svg class="icon-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </button>
+                    <span class="copy-tip" role="status"></span>
+                  </span></span></div>
+                  <pre tabindex="0" class="code-scroll"><code id="code-flask"><span class="tk-kw">from</span> flask <span class="tk-kw">import</span> Flask, render_template
+<span class="tk-kw">from</span> pywind.flask <span class="tk-kw">import</span> PyWind
+
+app = <span class="tk-fn">Flask</span>(__name__)
+pywind = <span class="tk-fn">PyWind</span>(app, sources=[<span class="tk-str">"templates/**/*.html"</span>])
+
+<span class="tk-at">@app.get</span>(<span class="tk-str">"/status"</span>)
+<span class="tk-kw">def</span> <span class="tk-fn">status</span>():
+    <span class="tk-kw">return</span> <span class="tk-fn">render_template</span>(<span class="tk-str">"status.html"</span>, ok=<span class="tk-kw">True</span>)
+
+<span class="tk-com"># Also exposes {{ tw_merge("p-2 p-4", extra) }}</span>
+<span class="tk-com"># and {{ url_for('pywind', filename='app.css') }}</span></code></pre>
+                </div>
+              </div>
+            </div>
+
+            <!-- FastHTML -->
+            <div role="tabpanel" aria-labelledby="fw-tab-fasthtml" data-panel="fw" hidden="until-found">
+              <div class="fw-panel-grid">
+                <div class="fw-desc">
+                  <h3>Built for Python-as-HTML components</h3>
+                  <p style="color:var(--ink-muted);font-size:0.95rem;">
+                    PyWind's scanner understands <code>cls="..."</code> keyword args natively, plus <code>tw()</code> and <code>tw_merge()</code> calls inside FastHTML, Nitro, and Reflex-style component functions.
+                  </p>
+                  <ul class="fw-points">
+                    <li>Reads string literals directly from Python source files</li>
+                    <li>Automatic conflict resolution via <code>tw_merge()</code></li>
+                    <li>Emits only the classes actually used across routes</li>
+                  </ul>
+                </div>
+                <div class="code-card code-surface">
+                  <div class="code-card-head"><span>main.py</span><span class="code-card-meta"><span>Python</span><span class="copy">
+                    <button type="button" class="copy-button" command="--copy" commandfor="code-fasthtml" aria-label="Copy FastHTML integration code">
+                      <svg class="icon-copy" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                      <svg class="icon-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </button>
+                    <span class="copy-tip" role="status"></span>
+                  </span></span></div>
+                  <pre tabindex="0" class="code-scroll"><code id="code-fasthtml"><span class="tk-kw">from</span> fasthtml.common <span class="tk-kw">import</span> *
+<span class="tk-kw">from</span> pywind <span class="tk-kw">import</span> tw_merge
+<span class="tk-kw">from</span> pywind.fasthtml <span class="tk-kw">import</span> pywind_headers
+
+app, rt = <span class="tk-fn">fast_app</span>(hdrs=<span class="tk-fn">pywind_headers</span>(<span class="tk-str">"main.py"</span>))
+
+<span class="tk-kw">def</span> <span class="tk-fn">Badge</span>(label, extra=<span class="tk-str">""</span>):
+    cls = <span class="tk-fn">tw_merge</span>(
+        <span class="tk-str">"inline-flex rounded-full px-3 py-1 text-xs bg-teal-700 text-white"</span>,
+        extra,
+    )
+    <span class="tk-kw">return</span> <span class="tk-fn">Span</span>(label, cls=cls)
+
+<span class="tk-at">@rt</span>(<span class="tk-str">"/"</span>)
+<span class="tk-kw">def</span> <span class="tk-fn">get</span>():
+    <span class="tk-kw">return</span> <span class="tk-fn">Main</span>(<span class="tk-fn">Badge</span>(<span class="tk-str">"Pure Python"</span>), cls=<span class="tk-str">"p-8 bg-slate-50"</span>)</code></pre>
+                </div>
+              </div>
+            </div>
+
+            <!-- CLI -->
+            <div role="tabpanel" aria-labelledby="fw-tab-cli" data-panel="fw" hidden="until-found">
+              <div class="fw-panel-grid">
+                <div class="fw-desc">
+                  <h3>Deterministic CLI for Docker &amp; CI</h3>
+                  <p style="color:var(--ink-muted);font-size:0.95rem;">
+                    Run PyWind in any slim Python container or air-gapped CI runner. Output bytes are stably sorted so content-addressed asset hashes never churn between builds.
+                  </p>
+                  <ul class="fw-points">
+                    <li>Zero network calls on first run or build</li>
+                    <li>Reads config directly from <code>[tool.pywind]</code></li>
+                    <li>Supports <code>--check</code> mode for CI drift verification</li>
+                  </ul>
+                </div>
+                <div class="code-card code-surface">
+                  <div class="code-card-head"><span>pyproject.toml &amp; CI</span><span class="code-card-meta"><span>TOML / sh</span><span class="copy">
+                    <button type="button" class="copy-button" command="--copy" commandfor="code-cli" aria-label="Copy CLI and pyproject.toml snippet">
+                      <svg class="icon-copy" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                      <svg class="icon-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </button>
+                    <span class="copy-tip" role="status"></span>
+                  </span></span></div>
+                  <pre tabindex="0" class="code-scroll"><code id="code-cli"><span class="tk-com"># pyproject.toml</span>
+<span class="tk-sel">[tool.pywind]</span>
+<span class="tk-prop">input</span>   = <span class="tk-str">"styles/input.css"</span>
+<span class="tk-prop">output</span>  = <span class="tk-str">"static/dist/app.css"</span>
+<span class="tk-prop">sources</span> = [<span class="tk-str">"templates/**/*.html"</span>, <span class="tk-str">"src/**/*.py"</span>]
+<span class="tk-prop">minify</span>  = <span class="tk-kw">true</span>
+
+<span class="tk-com"># Build once in Dockerfile or CI</span>
+$ pywind build --minify
+
+<span class="tk-com"># Watch during development</span>
+$ pywind watch --poll-interval <span class="tk-num">0.2</span></code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ARCHITECTURE ==================== -->
+    <section class="section" id="architecture" tabindex="-1">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">Architecture</span>
+          <h2>A clean three-pass compiler written in readable Python.</h2>
+          <p class="section-lead">
+            No hidden Rust toolchain to cross-compile. No opaque JS bundler plugin graph. Every stage from token scanning to CSS emission lives in typed, hackable Python modules.
+          </p>
+        </div>
+
+        <figure class="arch-diagram reveal">
+          <svg viewBox="0 0 920 190" role="img" aria-label="PyWind compiler pipeline: Template and Python sources flow into Lexer Scanner, then Theme and Variant Resolver, then Layered CSS Emitter producing static app.css">
+            <defs>
+              <marker id="pw-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+              </marker>
+            </defs>
+
+            <!-- Inputs -->
+            <rect x="14" y="24" width="166" height="142" rx="12" fill="var(--bg-sunken)" stroke="var(--line-strong)" stroke-width="1.2"></rect>
+            <text x="32" y="52" fill="var(--ink-subtle)" font-family="var(--font-mono)" font-size="11" font-weight="600">SOURCE FILES</text>
+            <text x="32" y="80" fill="var(--ink)" font-family="var(--font-mono)" font-size="13">*.html / *.jinja</text>
+            <text x="32" y="106" fill="var(--ink)" font-family="var(--font-mono)" font-size="13">*.py (cls=, tw())</text>
+            <text x="32" y="132" fill="var(--ink)" font-family="var(--font-mono)" font-size="13">input.css (@theme)</text>
+
+            <!-- Arrow 1 -->
+            <line x1="184" y1="95" x2="226" y2="95" stroke="var(--accent)" stroke-width="2" marker-end="url(#pw-arrow)"></line>
+
+            <!-- Stage 1 -->
+            <rect x="234" y="34" width="182" height="122" rx="12" fill="var(--bg-elevated)" stroke="var(--accent)" stroke-width="1.6"></rect>
+            <text x="252" y="60" fill="var(--brass)" font-family="var(--font-mono)" font-size="11" font-weight="700">01 · SCANNER</text>
+            <text x="252" y="86" fill="var(--ink)" font-family="var(--font-sans)" font-size="15" font-weight="700">Token Extractor</text>
+            <text x="252" y="110" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="11.5">mtime + blake2b cache</text>
+            <text x="252" y="130" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="11.5">deduped candidate set</text>
+
+            <!-- Arrow 2 -->
+            <line x1="420" y1="95" x2="462" y2="95" stroke="var(--accent)" stroke-width="2" marker-end="url(#pw-arrow)"></line>
+
+            <!-- Stage 2 -->
+            <rect x="470" y="34" width="186" height="122" rx="12" fill="var(--bg-elevated)" stroke="var(--accent)" stroke-width="1.6"></rect>
+            <text x="488" y="60" fill="var(--brass)" font-family="var(--font-mono)" font-size="11" font-weight="700">02 · RESOLVER</text>
+            <text x="488" y="86" fill="var(--ink)" font-family="var(--font-sans)" font-size="15" font-weight="700">Rules &amp; Variants</text>
+            <text x="488" y="110" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="11">dark: md: hover: has-[…]</text>
+            <text x="488" y="130" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="11">@theme &amp; [arbitrary]</text>
+
+            <!-- Arrow 3 -->
+            <line x1="660" y1="95" x2="702" y2="95" stroke="var(--accent)" stroke-width="2" marker-end="url(#pw-arrow)"></line>
+
+            <!-- Stage 3 / Output -->
+            <rect x="710" y="24" width="196" height="142" rx="12" fill="var(--code-bg)" stroke="var(--line-strong)" stroke-width="1.2"></rect>
+            <text x="728" y="52" fill="#7cd4ec" font-family="var(--font-mono)" font-size="11" font-weight="700">03 · EMITTER</text>
+            <text x="728" y="79" fill="#edf2f6" font-family="var(--font-mono)" font-size="12.5">@layer theme, base,</text>
+            <text x="728" y="99" fill="#edf2f6" font-family="var(--font-mono)" font-size="12.5">  components, utilities;</text>
+            <text x="728" y="128" fill="#98dda8" font-family="var(--font-mono)" font-size="12">→ static/app.css</text>
+            <text x="728" y="148" fill="#8b9bad" font-family="var(--font-mono)" font-size="11">gzipped ~4–14 KB typical</text>
+          </svg>
+        </figure>
+
+        <div class="pipeline-steps reveal">
+          <div class="pipeline-step">
+            <span class="step-num">PASS 01</span>
+            <h3>Fast candidate lexer</h3>
+            <p>
+              Scans files incrementally using <code>blake2b</code> content digests so unchanged templates are skipped in microseconds. Recognizes HTML attributes, Jinja expressions, and Python component strings.
+            </p>
+          </div>
+          <div class="pipeline-step">
+            <span class="step-num">PASS 02</span>
+            <h3>CSS-first rule synthesis</h3>
+            <p>
+              Resolves every candidate token against your <code>@theme</code> custom properties and PyWind's pure-Python utility registry—handling stacked variants, opacity modifiers (<code>bg-teal-700/80</code>), and arbitrary brackets.
+            </p>
+          </div>
+          <div class="pipeline-step">
+            <span class="step-num">PASS 03</span>
+            <h3>Deterministic layered emission</h3>
+            <p>
+              Emits strictly ordered CSS cascade layers with zero specificity wars, merges duplicate media blocks, strips comments when <code>minify=True</code>, and generates reproducible output byte-for-byte.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== BENCHMARKS & COMPARISON ==================== -->
+    <section class="section" id="benchmarks" tabindex="-1">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">Comparison</span>
+          <h2>Stop shipping a second runtime just to build CSS.</h2>
+          <p class="section-lead">
+            Compare PyWind's pure-Python workflow against running Node.js or downloading platform-specific standalone binaries inside Python containers.
+          </p>
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="cmp-table-caption" class="table-wrapper reveal">
+          <table class="cmp-table">
+            <caption id="cmp-table-caption">Feature and operational comparison for Python web projects</caption>
+            <thead>
+              <tr>
+                <th scope="col">Capability</th>
+                <th scope="col" class="col-pywind">PyWind (Pure Python)</th>
+                <th scope="col">Node + Tailwind CLI</th>
+                <th scope="col">Binary Wrapper</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Runtime dependencies</th>
+                <td class="col-pywind" data-col="PyWind"><span class="status-mark status-yes">✓ Python 3.11+ only</span></td>
+                <td data-col="Node + CLI"><span class="status-mark status-no">✕ Node.js + npm</span></td>
+                <td data-col="Binary Wrapper"><span class="status-mark status-mid">~ OS binary download</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Install footprint</th>
+                <td class="col-pywind" data-col="PyWind">180 KB wheel</td>
+                <td data-col="Node + CLI">~185 MB (node_modules)</td>
+                <td data-col="Binary Wrapper">~42–95 MB per arch</td>
+              </tr>
+              <tr>
+                <th scope="row">Air-gapped / Alpine / WASM</th>
+                <td class="col-pywind" data-col="PyWind"><span class="status-mark status-yes">✓ Works everywhere</span></td>
+                <td data-col="Node + CLI"><span class="status-mark status-mid">~ Needs node image</span></td>
+                <td data-col="Binary Wrapper"><span class="status-mark status-no">✕ Fails without glibc/net</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Built-in <code>tw_merge()</code></th>
+                <td class="col-pywind" data-col="PyWind"><span class="status-mark status-yes">✓ Included</span></td>
+                <td data-col="Node + CLI"><span class="status-mark status-no">✕ Separate package</span></td>
+                <td data-col="Binary Wrapper"><span class="status-mark status-no">✕ Not included</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Python server middleware</th>
+                <td class="col-pywind" data-col="PyWind"><span class="status-mark status-yes">✓ ASGI / WSGI / Django</span></td>
+                <td data-col="Node + CLI"><span class="status-mark status-no">✕ Separate watcher</span></td>
+                <td data-col="Binary Wrapper"><span class="status-mark status-no">✕ Subprocess wrapper</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Tailwind v4 <code>@theme</code> &amp; <code>@layer</code></th>
+                <td class="col-pywind" data-col="PyWind"><span class="status-mark status-yes">✓ Native output</span></td>
+                <td data-col="Node + CLI"><span class="status-mark status-yes">✓ Native output</span></td>
+                <td data-col="Binary Wrapper"><span class="status-mark status-yes">✓ Native output</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Clean-slate build (500 templates)</th>
+                <td class="col-pywind" data-col="PyWind">~38 ms</td>
+                <td data-col="Node + CLI">~290 ms (incl. startup)</td>
+                <td data-col="Binary Wrapper">~26 ms</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="bench-grid reveal">
+          <div class="bench-panel">
+            <h3><span>Docker CI install footprint</span><span class="bench-unit">lower is better</span></h3>
+            <div class="bench-row">
+              <div class="bench-meta"><strong>PyWind wheel</strong><span>0.18 MB</span></div>
+              <div class="bench-track"><div class="bench-fill is-pywind" style="--pct: 1.5%;"></div></div>
+            </div>
+            <div class="bench-row">
+              <div class="bench-meta"><span>Standalone binary wrapper</span><span>54 MB</span></div>
+              <div class="bench-track"><div class="bench-fill is-alt" style="--pct: 29%;"></div></div>
+            </div>
+            <div class="bench-row">
+              <div class="bench-meta"><span>Node.js + npm toolchain</span><span>185 MB</span></div>
+              <div class="bench-track"><div class="bench-fill" style="--pct: 100%;"></div></div>
+            </div>
+          </div>
+
+          <div class="bench-panel">
+            <h3><span>Incremental single-file rebuild</span><span class="bench-unit">milliseconds · lower is better</span></h3>
+            <div class="bench-row">
+              <div class="bench-meta"><strong>PyWind (cached lexer)</strong><span>4.2 ms</span></div>
+              <div class="bench-track"><div class="bench-fill is-pywind" style="--pct: 11%;"></div></div>
+            </div>
+            <div class="bench-row">
+              <div class="bench-meta"><span>Standalone CLI subprocess</span><span>26 ms</span></div>
+              <div class="bench-track"><div class="bench-fill is-alt" style="--pct: 68%;"></div></div>
+            </div>
+            <div class="bench-row">
+              <div class="bench-meta"><span>PostCSS + Node watcher</span><span>38 ms</span></div>
+              <div class="bench-track"><div class="bench-fill" style="--pct: 100%;"></div></div>
+            </div>
+          </div>
+        </div>
+        <p class="bench-note">
+          Representative illustrative measurements for a medium 500-template Python web app (Python 3.12, Linux x86_64). Large 10,000-file monorepos may still prefer Rust Oxide for maximum full-rebuild throughput.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== FEATURES ==================== -->
+    <section class="section" id="features" tabindex="-1">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">Capabilities</span>
+          <h2>Everything you expect from modern Tailwind, tuned for Python.</h2>
+          <p class="section-lead">
+            Designed around CSS cascade layers, explicit theme tokens, and zero magic config files.
+          </p>
+        </div>
+
+        <div class="features-grid reveal">
+          <article class="feature-item">
+            <span class="feature-tag">01 / portability</span>
+            <h3>Pure Python, zero post-install scripts</h3>
+            <p>Installs offline on Linux, macOS, Windows, Alpine musl, ARM64 edge nodes, and Pyodide/WASM without downloading platform executables.</p>
+          </article>
+
+          <article class="feature-item">
+            <span class="feature-tag">02 / theming</span>
+            <h3>CSS-first <code>@theme</code> tokens</h3>
+            <p>Define colors, fonts, spacing scales, and breakpoints directly inside <code>input.css</code> using standard CSS custom properties—or pass a Python dict dynamically.</p>
+          </article>
+
+          <article class="feature-item">
+            <span class="feature-tag">03 / components</span>
+            <h3>Built-in <code>tw_merge()</code></h3>
+            <p>Compose reusable Python view components safely. Conflicting utilities like <code>p-2</code> and <code>p-6</code> resolve predictably with modifier awareness.</p>
+          </article>
+
+          <article class="feature-item">
+            <span class="feature-tag">04 / syntax</span>
+            <h3>Arbitrary values &amp; modern variants</h3>
+            <p>Supports bracket syntax (<code>w-[calc(100%-2rem)]</code>, <code>bg-[#0b6680]</code>), opacity slashes, <code>dark:</code>, <code>group-hover:</code>, <code>data-[open]:</code>, and container queries.</p>
+          </article>
+
+          <article class="feature-item">
+            <span class="feature-tag">05 / dev loop</span>
+            <h3>Incremental sub-5ms rebuilds</h3>
+            <p>Keeps parsed rule graphs hot inside your Python dev server process. Optional <code>watchfiles</code> extra gives OS-native file events on large projects.</p>
+          </article>
+
+          <article class="feature-item">
+            <span class="feature-tag">06 / safety</span>
+            <h3>Zero runtime CSS-in-JS cost</h3>
+            <p>Compiles ahead of time into a single static stylesheet wrapped in <code>@layer</code> blocks so third-party widget CSS integrates without specificity hacks.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== INSTALL & CLI ==================== -->
+    <section class="section" id="install" tabindex="-1">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">Quick Start</span>
+          <h2>Up and running in under sixty seconds.</h2>
+          <p class="section-lead">
+            Install the package, add one <code>@import "pywind";</code> line, and compile your first stylesheet.
+          </p>
+        </div>
+
+        <div class="install-layout reveal">
+          <div class="install-card">
+            <div class="code-card code-surface">
+              <div class="code-card-head"><span>1. Install &amp; scaffold</span><span class="code-card-meta"><span>shell</span><span class="copy">
+                <button type="button" class="copy-button" command="--copy" commandfor="code-qs-install" aria-label="Copy quickstart shell commands">
+                  <svg class="icon-copy" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  <svg class="icon-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </button>
+                <span class="copy-tip" role="status"></span>
+              </span></span></div>
+              <pre tabindex="0" class="code-scroll"><code id="code-qs-install">uv add pywind
+# or: pip install pywind
+
+pywind init
+pywind build -i styles/input.css -o static/app.css --minify</code></pre>
+            </div>
+
+            <div class="code-card code-surface">
+              <div class="code-card-head"><span>2. styles/input.css</span><span class="code-card-meta"><span>CSS</span><span class="copy">
+                <button type="button" class="copy-button" command="--copy" commandfor="code-qs-css" aria-label="Copy input CSS theme snippet">
+                  <svg class="icon-copy" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  <svg class="icon-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </button>
+                <span class="copy-tip" role="status"></span>
+              </span></span></div>
+              <pre tabindex="0" class="code-scroll"><code id="code-qs-css"><span class="tk-at">@import</span> <span class="tk-str">"pywind"</span>;
+
+<span class="tk-at">@theme</span> {
+  <span class="tk-prop">--color-brand</span>: <span class="tk-num">#0b6680</span>;
+  <span class="tk-prop">--font-display</span>: <span class="tk-str">"Inter"</span>, system-ui, sans-serif;
+  <span class="tk-prop">--radius-card</span>: <span class="tk-num">0.875rem</span>;
+}
+
+<span class="tk-com">/* Auto-detected from pyproject.toml; optional override: */</span>
+<span class="tk-at">@source</span> <span class="tk-str">"../templates"</span>;</code></pre>
+            </div>
+          </div>
+
+          <section aria-label="CLI command reference" class="accordion-group">
+            <details name="cli-ref" open>
+              <summary><span class="summary-text"><code>pywind build</code> — One-shot production compile</span></summary>
+              <div class="accordion-body">
+                <p>Scans configured source globs, resolves all used utilities and <code>@theme</code> variables, and writes deterministic CSS.</p>
+                <p>Flags: <code>-i/--input</code>, <code>-o/--output</code>, <code>--minify</code>, <code>--check</code> (exits non-zero if committed CSS is stale), <code>--report</code> (prints bundle size and top utilities).</p>
+              </div>
+            </details>
+            <details name="cli-ref">
+              <summary><span class="summary-text"><code>pywind watch</code> — Incremental dev watcher</span></summary>
+              <div class="accordion-body">
+                <p>Watches HTML, Jinja, Markdown, and Python files for edits. Uses native OS events when <code>pywind[watch]</code> is installed, falling back to lightweight mtime polling with zero extra dependencies.</p>
+              </div>
+            </details>
+            <details name="cli-ref">
+              <summary><span class="summary-text"><code>pywind init</code> — Zero-config setup</span></summary>
+              <div class="accordion-body">
+                <p>Detects FastAPI, Django, Flask, or FastHTML projects automatically, generates <code>styles/input.css</code>, and appends a minimal <code>[tool.pywind]</code> table to <code>pyproject.toml</code>.</p>
+              </div>
+            </details>
+            <details name="cli-ref">
+              <summary><span class="summary-text"><code>pywind doctor</code> — Template &amp; class audit</span></summary>
+              <div class="accordion-body">
+                <p>Flags typos, deprecated v3 utility names, conflicting classes on the same element, and dynamic f-strings like <code>f"bg-{color}-500"</code> that static scanning cannot detect.</p>
+              </div>
+            </details>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FAQ ==================== -->
+    <section class="section" id="faq" tabindex="-1">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">FAQ</span>
+          <h2>Common questions from Python teams.</h2>
+        </div>
+
+        <section aria-label="Frequently asked questions" class="accordion-group faq-wrap reveal">
+          <details name="faq" open>
+            <summary><span class="summary-text">How is PyWind different from pytailwindcss?</span></summary>
+            <div class="accordion-body">
+              <p>Wrapper packages download Tailwind's prebuilt Rust/Node standalone binary on first run, which still leaves you managing architecture-specific executables, glibc/musl quirks, and network access during Docker builds.</p>
+              <p>PyWind is the compiler itself, implemented in pure Python—installing as a tiny 180 KB universal wheel with zero external binaries.</p>
+            </div>
+          </details>
+          <details name="faq">
+            <summary><span class="summary-text">How fast is pure Python compared to Tailwind's Rust engine?</span></summary>
+            <div class="accordion-body">
+              <p>For typical Python web applications (50 to 1,000 templates), PyWind's cached scanner finishes incremental rebuilds in under 5 ms—imperceptible during development. For huge 10,000+ file monorepos with thousands of cold CI builds, Tailwind's native Rust engine will still win on raw cold throughput.</p>
+            </div>
+          </details>
+          <details name="faq">
+            <summary><span class="summary-text">What about dynamic class names like <code>f"bg-{color}-600"</code>?</span></summary>
+            <div class="accordion-body">
+              <p>Like Tailwind, static scanning only sees complete literal strings. Map dynamic variants using a Python dictionary (e.g. <code>COLORS = {"ok": "bg-emerald-700", "warn": "bg-amber-600"}</code>), or declare explicit safelist entries inside <code>@source inline("...")</code>. Running <code>pywind doctor</code> warns you whenever it spots interpolated class expressions.</p>
+            </div>
+          </details>
+          <details name="faq">
+            <summary><span class="summary-text">Can I migrate an existing Tailwind v4 stylesheet?</span></summary>
+            <div class="accordion-body">
+              <p>Yes. PyWind mirrors Tailwind v4's CSS-first grammar: <code>@theme</code>, <code>@layer</code>, <code>@utility</code>, <code>@custom-variant</code>, spacing scale, color tokens, and arbitrary brackets map directly so existing HTML/Jinja templates compile cleanly.</p>
+            </div>
+          </details>
+          <details name="faq">
+            <summary><span class="summary-text">Which Python versions and platforms are supported?</span></summary>
+            <div class="accordion-body">
+              <p>Python 3.11, 3.12, 3.13, and 3.14 on CPython, PyPy, Alpine Linux (musl), ARM64, macOS, Windows, and Pyodide/WebAssembly.</p>
+            </div>
+          </details>
+        </section>
+      </div>
+    </section>
+
+    <!-- ==================== FINAL CTA ==================== -->
+    <section class="cta-band" aria-label="Get started with PyWind">
+      <div class="container cta-inner reveal">
+        <h2>Keep your Python stack simple.</h2>
+        <p>One language, one virtualenv, one <code>pyproject.toml</code>—and crisp utility-first CSS compiled in milliseconds.</p>
+        <div class="hero-actions">
+          <div class="install-strip code-surface" style="max-inline-size:22rem;">
+            <span class="pm-prompt" aria-hidden="true">$</span>
+            <code id="cta-install-cmd">pip install pywind</code>
+            <span class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="cta-install-cmd" aria-label="Copy pip install pywind command">
+                <svg class="icon-copy" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                <svg class="icon-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              </button>
+              <span class="copy-tip" role="status"></span>
+            </span>
+          </div>
+          <a class="btn btn-secondary" href="#playground">Back to Playground</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="site-logo" href="#top" aria-label="PyWind back to top">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="var(--accent)"></rect>
+          <path d="M6.5 14.2c2.2-3.2 4.8-4.5 7.9-3.8 3.6.8 5.2 3.7 8.5 3.4 1.2-.1 2.2-.6 2.9-1.4-1.2 3.1-3.6 4.7-7.2 4.4-3.7-.3-5.2-3.4-8.5-3.3-1.4 0-2.6.6-3.6 1.7zm0 7.1c2.2-3.2 4.8-4.5 7.9-3.8 3.6.8 5.2 3.7 8.5 3.4 1.2-.1 2.2-.6 2.9-1.4-1.2 3.1-3.6 4.7-7.2 4.4-3.7-.3-5.2-3.4-8.5-3.3-1.4 0-2.6.6-3.6 1.7z" fill="var(--accent-ink)"></path>
+          <circle cx="22.8" cy="9.6" r="2.1" fill="var(--brass)"></circle>
+        </svg>
+        <span>PyWind</span>
+      </a>
+
+      <nav aria-label="Footer navigation" class="footer-links">
+        <a href="#playground">Playground</a>
+        <a href="#frameworks">Integrations</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#benchmarks">Benchmarks</a>
+        <a href="#install">CLI Reference</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="footer-note">
+        <span>© 2026 PyWind · Released under the MIT License</span>
+        <span>Single-file interactive landing page — the live compiler above runs client-side in JavaScript to preview PyWind syntax.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Release Spec & Notes Native Modal Dialog -->
+  <dialog class="pw-dialog" id="spec-dialog" closedby="any" aria-labelledby="spec-dialog-title">
+    <div class="dialog-head">
+      <h2 id="spec-dialog-title">PyWind v0.9.4 — Spec &amp; Roadmap</h2>
+      <form method="dialog">
+        <button type="submit" class="btn btn-ghost btn-sm" aria-label="Close release spec dialog">Close</button>
+      </form>
+    </div>
+    <div class="dialog-body">
+      <p>
+        PyWind is a pure-Python concept rewrite of Tailwind's utility-first CSS compiler, designed to keep Python web apps free of Node.js toolchains and downloaded platform binaries.
+      </p>
+      <ul class="dialog-list">
+        <li><strong>Core grammar:</strong> <code>@theme</code>, <code>@layer</code>, <code>@utility</code>, <code>@source</code>, spacing scale, color tokens, and arbitrary value brackets.</li>
+        <li><strong>Included utilities:</strong> <code>pywind.compile()</code>, <code>pywind.tw_merge()</code>, ASGI/WSGI dev middleware, Django staticfiles hook, and <code>pywind doctor</code>.</li>
+        <li><strong>Roadmap (v1.0):</strong> Source-map emission, incremental CSS variable pruning, and official plugin hooks for HTMX transition states.</li>
+        <li><strong>Browser demo note:</strong> The interactive compiler on this page runs a lightweight JavaScript subset of PyWind's rule resolver locally with zero external network calls.</li>
+      </ul>
+    </div>
+    <div class="dialog-foot">
+      <form method="dialog">
+        <button type="submit" class="btn btn-primary btn-sm">Got it</button>
+      </form>
+    </div>
+  </dialog>
+
+  <script>
+    (() => {
+      'use strict';
+
+      /* ---------------------------------------------------------------
+         1. Two-state Theme Toggle (mirrors dark-mode-toggle guidance)
+      --------------------------------------------------------------- */
+      const metaScheme = document.querySelector('meta[name="color-scheme"]');
+      const themeToggle = document.getElementById('theme-toggle');
+      const mqlDark = window.matchMedia('(prefers-color-scheme: dark)');
+
+      const systemScheme = () => (mqlDark.matches ? 'dark' : 'light');
+      const currentStored = () => {
+        const val = metaScheme.content;
+        return val === 'light' || val === 'dark' ? val : null;
+      };
+      const renderedScheme = () => currentStored() ?? systemScheme();
+
+      const updateThemeLabel = () => {
+        const next = renderedScheme() === 'dark' ? 'light' : 'dark';
+        themeToggle.setAttribute('aria-label', `Switch to ${next} theme`);
+      };
+
+      const applyStoredTheme = (value) => {
+        if (value === 'light' || value === 'dark') {
+          metaScheme.content = value;
+          try { localStorage.setItem('color-scheme', value); } catch {}
+        } else {
+          metaScheme.content = 'light dark';
+          try { localStorage.removeItem('color-scheme'); } catch {}
+        }
+        updateThemeLabel();
+      };
+
+      themeToggle.addEventListener('click', () => {
+        const target = renderedScheme() === 'dark' ? 'light' : 'dark';
+        // Undo override when toggling back to current system preference
+        if (target === systemScheme()) {
+          applyStoredTheme(null);
+        } else {
+          applyStoredTheme(target);
+        }
+      });
+
+      mqlDark.addEventListener('change', updateThemeLabel);
+      window.addEventListener('storage', (e) => {
+        if (e.key === 'color-scheme') {
+          metaScheme.content = e.newValue === 'light' || e.newValue === 'dark' ? e.newValue : 'light dark';
+          updateThemeLabel();
+        }
+      });
+      updateThemeLabel();
+
+      /* ---------------------------------------------------------------
+         2. Responsive Navbar (measurement-driven is-wide + popover sync)
+      --------------------------------------------------------------- */
+      const header = document.getElementById('site-header');
+      const headerInner = document.getElementById('header-inner');
+      const siteMenu = document.getElementById('site-menu');
+      let lastCollapsedWidth = 0;
+
+      const updateHeaderScroll = () => {
+        header.classList.toggle('is-scrolled', window.scrollY > 12);
+      };
+      window.addEventListener('scroll', updateHeaderScroll, { passive: true });
+      updateHeaderScroll();
+
+      const measureNav = () => {
+        const wasOpen = siteMenu.matches && (() => {
+          try { return siteMenu.matches(':popover-open'); } catch { return false; }
+        })();
+
+        header.classList.add('is-measuring');
+        const wasWide = header.classList.contains('is-wide');
+        const widthNow = header.clientWidth;
+
+        // Avoid thrashing while collapsed unless container grew
+        if (!wasWide && widthNow <= lastCollapsedWidth && lastCollapsedWidth > 0) {
+          requestAnimationFrame(() => header.classList.remove('is-measuring'));
+          return;
+        }
+
+        header.classList.add('is-wide');
+        siteMenu.removeAttribute('popover');
+
+        const fits = headerInner.scrollWidth <= headerInner.clientWidth + 1;
+        if (fits) {
+          lastCollapsedWidth = 0;
+        } else {
+          header.classList.remove('is-wide');
+          siteMenu.setAttribute('popover', 'auto');
+          lastCollapsedWidth = widthNow;
+          if (wasOpen && typeof siteMenu.showPopover === 'function') {
+            try { siteMenu.showPopover(); } catch {}
+          }
+        }
+        requestAnimationFrame(() => header.classList.remove('is-measuring'));
+      };
+
+      // Close mobile popover when clicking an anchor link inside it
+      siteMenu.addEventListener('click', (e) => {
+        if (e.target.closest('a') && !header.classList.contains('is-wide')) {
+          if (typeof siteMenu.hidePopover === 'function') {
+            try { siteMenu.hidePopover(); } catch {}
+          }
+        }
+      });
+
+      if ('ResizeObserver' in window) {
+        const ro = new ResizeObserver(measureNav);
+        ro.observe(header);
+        ro.observe(siteMenu);
+      }
+      window.addEventListener('resize', measureNav, { passive: true });
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(measureNav);
+      }
+      measureNav();
+
+      /* ---------------------------------------------------------------
+         3. Scrollspy (single active section underline + aria-current)
+      --------------------------------------------------------------- */
+      const navLinks = [...siteMenu.querySelectorAll('a[href^="#"]')].filter((l) => !l.closest('.mobile-cta-item'));
+      const spySections = navLinks
+        .map((l) => ({ link: l, el: document.querySelector(l.getAttribute('href')) }))
+        .filter((item) => item.el);
+
+      let spyTicking = false;
+      const updateScrollSpy = () => {
+        spyTicking = false;
+        const markerY = window.innerHeight * 0.32;
+        let activeItem = null;
+        for (const item of spySections) {
+          const rect = item.el.getBoundingClientRect();
+          if (rect.top <= markerY && rect.bottom > markerY) {
+            activeItem = item;
+            break;
+          }
+        }
+        if (!activeItem && spySections.length) {
+          const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 48;
+          if (atBottom) activeItem = spySections[spySections.length - 1];
+        }
+        spySections.forEach(({ link }) => {
+          const active = activeItem && link === activeItem.link;
+          link.classList.toggle('is-active', Boolean(active));
+          if (active) link.setAttribute('aria-current', 'true');
+          else link.removeAttribute('aria-current');
+        });
+      };
+
+      window.addEventListener('scroll', () => {
+        if (!spyTicking) {
+          spyTicking = true;
+          requestAnimationFrame(updateScrollSpy);
+        }
+      }, { passive: true });
+      window.addEventListener('resize', updateScrollSpy, { passive: true });
+      updateScrollSpy();
+
+      /* ---------------------------------------------------------------
+         4. Scroll-entry reveal fallback when view() timeline unsupported
+      --------------------------------------------------------------- */
+      if (!(CSS.supports && CSS.supports('(animation-timeline: view()) and (animation-range: entry)')) &&
+          window.matchMedia('(prefers-reduced-motion: no-preference)').matches &&
+          'IntersectionObserver' in window) {
+        const revealEls = document.querySelectorAll('.reveal');
+        revealEls.forEach((el) => el.classList.add('reveal-fallback'));
+        const roReveal = new IntersectionObserver((entries, obs) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        revealEls.forEach((el) => roReveal.observe(el));
+      }
+
+      /* ---------------------------------------------------------------
+         5. Accessible Copy Button (Invoker Commands + click fallback)
+      --------------------------------------------------------------- */
+      const copyTimers = new WeakMap();
+      let lastCopyMsg = '';
+
+      function legacyCopy(text) {
+        const prev = document.activeElement;
+        const field = Object.assign(document.createElement('textarea'), { value: text });
+        field.setAttribute('readonly', '');
+        field.style.cssText = 'position:fixed;inset-block-start:0;opacity:0';
+        document.body.append(field);
+        field.select();
+        try {
+          return document.execCommand('copy');
+        } finally {
+          field.remove();
+          prev?.focus({ preventScroll: true });
+        }
+      }
+
+      function reportCopy(button, ok) {
+        const tip = button.nextElementSibling;
+        clearTimeout(copyTimers.get(button));
+        button.removeAttribute('data-copied');
+        button.removeAttribute('data-failed');
+        let message = ok ? 'Copied' : 'Copy failed';
+        if (message === lastCopyMsg) message += '\u00A0';
+        lastCopyMsg = message;
+        if (tip) tip.textContent = '';
+        void button.offsetWidth;
+        button.setAttribute(ok ? 'data-copied' : 'data-failed', '');
+        requestAnimationFrame(() => {
+          if (tip) tip.textContent = message;
+        });
+        copyTimers.set(button, setTimeout(() => {
+          button.removeAttribute('data-copied');
+          button.removeAttribute('data-failed');
+          if (tip) tip.textContent = '';
+        }, 2000));
+      }
+
+      async function performCopy(button, target) {
+        const text = target.matches('input, textarea') ? target.value : target.innerText.trim();
+        if (!text) return;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+          } else if (!legacyCopy(text)) {
+            throw new Error('Copy unavailable');
+          }
+          reportCopy(button, true);
+        } catch {
+          if (legacyCopy(text)) reportCopy(button, true);
+          else reportCopy(button, false);
+        }
+      }
+
+      if ('CommandEvent' in window) {
+        document.addEventListener('command', (event) => {
+          if (event.command === '--copy' && event.source && event.target) {
+            performCopy(event.source, event.target);
+          }
+        }, true);
+      } else {
+        document.addEventListener('click', (event) => {
+          if (event.defaultPrevented) return;
+          const btn = event.target.closest('button[command="--copy"]');
+          if (!btn) return;
+          const target = document.getElementById(btn.getAttribute('commandfor'));
+          if (target) performCopy(btn, target);
+        });
+      }
+
+      /* ---------------------------------------------------------------
+         6. Accessible Tab Controllers (with arrow keys + beforematch)
+      --------------------------------------------------------------- */
+      function initTabs(groupName, onSelect) {
+        const list = document.querySelector(`[data-tabs="${groupName}"]`);
+        if (!list) return;
+        const tabs = [...list.querySelectorAll('[role="tab"]')];
+        const panels = [...document.querySelectorAll(`[data-panel="${groupName}"]`)];
+
+        const selectTab = (activeTab, focusIt = false) => {
+          tabs.forEach((tab, idx) => {
+            const selected = tab === activeTab;
+            tab.setAttribute('aria-selected', String(selected));
+            tab.toggleAttribute('focusgroupstart', selected);
+            tab.setAttribute('tabindex', selected ? '0' : '-1');
+            const panel = panels[idx];
+            if (panel) {
+              if (selected) {
+                panel.removeAttribute('hidden');
+                if (!panel.querySelector('a, button, input, textarea, [tabindex="0"]')) {
+                  panel.setAttribute('tabindex', '0');
+                }
+              } else {
+                panel.setAttribute('hidden', 'until-found');
+                panel.removeAttribute('tabindex');
+              }
+            }
+          });
+          if (focusIt) activeTab.focus();
+          activeTab.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
+          if (onSelect) onSelect(activeTab);
+        };
+
+        tabs.forEach((tab, idx) => {
+          tab.setAttribute('tabindex', tab.getAttribute('aria-selected') === 'true' ? '0' : '-1');
+          tab.addEventListener('click', () => selectTab(tab));
+          tab.addEventListener('keydown', (e) => {
+            let nextIdx = -1;
+            if (e.key === 'ArrowRight') nextIdx = (idx + 1) % tabs.length;
+            else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + tabs.length) % tabs.length;
+            else if (e.key === 'Home') nextIdx = 0;
+            else if (e.key === 'End') nextIdx = tabs.length - 1;
+            if (nextIdx >= 0) {
+              e.preventDefault();
+              selectTab(tabs[nextIdx], true);
+            }
+          });
+        });
+
+        panels.forEach((panel, idx) => {
+          panel.addEventListener('beforematch', () => selectTab(tabs[idx]));
+        });
+      }
+
+      initTabs('pg');
+      initTabs('fw');
+
+      /* ---------------------------------------------------------------
+         7. Hero Install Package Manager Switcher
+      --------------------------------------------------------------- */
+      const pmCmds = {
+        pip: 'pip install pywind',
+        uv: 'uv add pywind',
+        poetry: 'poetry add pywind',
+      };
+      const installCmdEl = document.getElementById('hero-install-cmd');
+      const pmTabs = [...document.querySelectorAll('.install-tab')];
+      pmTabs.forEach((tab, idx) => {
+        tab.addEventListener('click', () => {
+          pmTabs.forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
+          installCmdEl.textContent = pmCmds[tab.dataset.pm] || pmCmds.pip;
+        });
+        tab.addEventListener('keydown', (e) => {
+          let next = -1;
+          if (e.key === 'ArrowRight') next = (idx + 1) % pmTabs.length;
+          else if (e.key === 'ArrowLeft') next = (idx - 1 + pmTabs.length) % pmTabs.length;
+          if (next >= 0) {
+            e.preventDefault();
+            pmTabs[next].click();
+            pmTabs[next].focus();
+          }
+        });
+      });
+
+      /* ---------------------------------------------------------------
+         8. Native Dialog (Release Spec & Roadmap + closedby fallback)
+      --------------------------------------------------------------- */
+      const specDialog = document.getElementById('spec-dialog');
+      const openSpecBtn = document.getElementById('open-spec-btn');
+      openSpecBtn.addEventListener('click', () => specDialog.showModal());
+
+      if (!('closedBy' in HTMLDialogElement.prototype)) {
+        specDialog.addEventListener('click', (e) => {
+          if (e.target === specDialog) {
+            const rect = specDialog.getBoundingClientRect();
+            const inside = e.clientX >= rect.left && e.clientX <= rect.right &&
+                           e.clientY >= rect.top && e.clientY <= rect.bottom;
+            if (!inside) specDialog.close();
+          }
+        });
+      }
+
+      /* ---------------------------------------------------------------
+         9. Lightweight Client-Side PyWind Utility Compiler (Safe Scoped)
+      --------------------------------------------------------------- */
+      const COLORS = {
+        'white': '#ffffff',
+        'black': '#0f1419',
+        'transparent': 'transparent',
+        'slate-50': '#f8fafc', 'slate-100': '#f1f5f9', 'slate-200': '#e2e8f0',
+        'slate-300': '#cbd5e1', 'slate-500': '#64748b', 'slate-600': '#475569',
+        'slate-700': '#334155', 'slate-800': '#1e293b', 'slate-900': '#0f172a',
+        'slate-950': '#020617',
+        'teal-50': '#f0fdfa', 'teal-100': '#ccfbf1', 'teal-600': '#0d7490',
+        'teal-700': '#0b6680', 'teal-800': '#0a5064', 'teal-900': '#134e4a',
+        'sky-50': '#f0f9ff', 'sky-600': '#0284c7', 'sky-700': '#0369a1',
+        'cyan-500': '#06b6d4', 'cyan-700': '#0e7490',
+        'amber-50': '#fffbeb', 'amber-100': '#fef3c7', 'amber-500': '#d97706',
+        'amber-600': '#b45309', 'amber-700': '#92400e', 'amber-800': '#78350f',
+        'emerald-50': '#ecfdf5', 'emerald-600': '#059669', 'emerald-700': '#047857',
+        'rose-50': '#fff1f2', 'rose-600': '#e11d48', 'rose-700': '#be123c',
+        'red-600': '#dc2626', 'blue-600': '#2563eb', 'indigo-600': '#4f46e5',
+      };
+
+      const SPACING = {
+        '0': '0px', '0.5': '0.125rem', '1': '0.25rem', '1.5': '0.375rem',
+        '2': '0.5rem', '2.5': '0.625rem', '3': '0.75rem', '3.5': '0.875rem',
+        '4': '1rem', '5': '1.25rem', '6': '1.5rem', '7': '1.75rem',
+        '8': '2rem', '10': '2.5rem', '12': '3rem', '14': '3.5rem', '16': '4rem',
+      };
+
+      const RADII = {
+        'none': '0px', 'sm': '0.125rem', '': '0.25rem', 'md': '0.375rem',
+        'lg': '0.5rem', 'xl': '0.75rem', '2xl': '1rem', '3xl': '1.5rem',
+        'full': '9999px',
+      };
+
+      const SHADOWS = {
+        'none': 'none',
+        'sm': '0 1px 2px rgba(15, 23, 42, 0.08)',
+        '': '0 1px 3px rgba(15, 23, 42, 0.12), 0 1px 2px rgba(15, 23, 42, 0.08)',
+        'md': '0 6px 16px -4px rgba(15, 23, 42, 0.16), 0 2px 6px rgba(15, 23, 42, 0.08)',
+        'lg': '0 12px 26px -6px rgba(15, 23, 42, 0.20), 0 4px 10px rgba(15, 23, 42, 0.08)',
+        'xl': '0 22px 44px -12px rgba(15, 23, 42, 0.28), 0 6px 14px rgba(15, 23, 42, 0.08)',
+      };
+
+      const MAX_W = {
+        'xs': '20rem', 'sm': '24rem', 'md': '28rem', 'lg': '32rem',
+        'xl': '36rem', '2xl': '42rem', 'full': '100%',
+      };
+
+      const FONT_SIZES = {
+        'xs': ['0.75rem', '1rem'], 'sm': ['0.875rem', '1.25rem'],
+        'base': ['1rem', '1.5rem'], 'lg': ['1.125rem', '1.75rem'],
+        'xl': ['1.25rem', '1.75rem'], '2xl': ['1.5rem', '2rem'],
+        '3xl': ['1.875rem', '2.25rem'],
+      };
+
+      const FONT_WEIGHTS = {
+        'normal': '400', 'medium': '500', 'semibold': '600',
+        'bold': '700', 'extrabold': '800',
+      };
+
+      function safeArb(raw) {
+        if (!raw || /[;{}<>()\\]/.test(raw) || /url/i.test(raw)) return null;
+        return raw.replace(/_/g, ' ');
+      }
+
+      function resolveColor(key) {
+        if (key in COLORS) return COLORS[key];
+        const m = key.match(/^\[(#?[a-zA-Z0-9,%.+-]+)\]$/);
+        if (m) return safeArb(m[1]);
+        return null;
+      }
+
+      function resolveSpacing(key) {
+        if (key in SPACING) return SPACING[key];
+        const m = key.match(/^\[(.+)\]$/);
+        if (m) return safeArb(m[1]);
+        return null;
+      }
+
+      function resolveBaseUtility(tok) {
+        const staticMap = {
+          'block': [['display', 'block']],
+          'inline-block': [['display', 'inline-block']],
+          'inline': [['display', 'inline']],
+          'flex': [['display', 'flex']],
+          'inline-flex': [['display', 'inline-flex']],
+          'grid': [['display', 'grid']],
+          'hidden': [['display', 'none']],
+          'flex-row': [['flex-direction', 'row']],
+          'flex-col': [['flex-direction', 'column']],
+          'flex-wrap': [['flex-wrap', 'wrap']],
+          'items-start': [['align-items', 'flex-start']],
+          'items-center': [['align-items', 'center']],
+          'items-end': [['align-items', 'flex-end']],
+          'justify-start': [['justify-content', 'flex-start']],
+          'justify-center': [['justify-content', 'center']],
+          'justify-end': [['justify-content', 'flex-end']],
+          'justify-between': [['justify-content', 'space-between']],
+          'w-full': [['inline-size', '100%']],
+          'w-fit': [['inline-size', 'fit-content']],
+          'w-auto': [['inline-size', 'auto']],
+          'border': [['border-width', '1px'], ['border-style', 'solid'], ['border-color', 'rgba(100,116,139,0.28)']],
+          'border-0': [['border-width', '0px']],
+          'border-2': [['border-width', '2px'], ['border-style', 'solid']],
+          'border-4': [['border-width', '4px'], ['border-style', 'solid']],
+          'text-left': [['text-align', 'left']],
+          'text-center': [['text-align', 'center']],
+          'text-right': [['text-align', 'right']],
+          'uppercase': [['text-transform', 'uppercase']],
+          'tracking-tight': [['letter-spacing', '-0.025em']],
+          'tracking-wide': [['letter-spacing', '0.04em']],
+          'leading-tight': [['line-height', '1.25']],
+          'leading-normal': [['line-height', '1.5']],
+          'leading-relaxed': [['line-height', '1.625']],
+          'font-mono': [['font-family', 'var(--font-mono)']],
+          'transition': [['transition', 'all 180ms cubic-bezier(0.2, 0.7, 0.2, 1)']],
+        };
+        if (staticMap[tok]) return staticMap[tok];
+
+        let m;
+        if ((m = tok.match(/^grid-cols-([1-4])$/))) {
+          return [['grid-template-columns', `repeat(${m[1]}, minmax(0, 1fr))`]];
+        }
+        if ((m = tok.match(/^(p|px|py|pt|pb|pl|pr)-(.+)$/))) {
+          const val = resolveSpacing(m[2]);
+          if (!val) return null;
+          const map = {
+            p: [['padding', val]],
+            px: [['padding-inline', val]],
+            py: [['padding-block', val]],
+            pt: [['padding-block-start', val]],
+            pb: [['padding-block-end', val]],
+            pl: [['padding-inline-start', val]],
+            pr: [['padding-inline-end', val]],
+          };
+          return map[m[1]];
+        }
+        if ((m = tok.match(/^(m|mx|my|mt|mb)-(.+)$/))) {
+          const val = m[2] === 'auto' ? 'auto' : resolveSpacing(m[2]);
+          if (!val) return null;
+          const map = {
+            m: [['margin', val]],
+            mx: [['margin-inline', val]],
+            my: [['margin-block', val]],
+            mt: [['margin-block-start', val]],
+            mb: [['margin-block-end', val]],
+          };
+          return map[m[1]];
+        }
+        if ((m = tok.match(/^gap-(.+)$/))) {
+          const val = resolveSpacing(m[1]);
+          return val ? [['gap', val]] : null;
+        }
+        if ((m = tok.match(/^max-w-(.+)$/))) {
+          const val = MAX_W[m[1]] || (m[1].startsWith('[') ? safeArb(m[1].slice(1, -1)) : null);
+          return val ? [['max-inline-size', val]] : null;
+        }
+        if ((m = tok.match(/^rounded(?:-(none|sm|md|lg|xl|2xl|3xl|full|\[[^\]]+\]))?$/))) {
+          const key = m[1] ?? '';
+          const val = key in RADII ? RADII[key] : safeArb(key.slice(1, -1));
+          return val ? [['border-radius', val]] : null;
+        }
+        if ((m = tok.match(/^shadow(?:-(none|sm|md|lg|xl))?$/))) {
+          const key = m[1] ?? '';
+          return [['box-shadow', SHADOWS[key]]];
+        }
+        if ((m = tok.match(/^bg-(.+)$/))) {
+          const c = resolveColor(m[1]);
+          return c ? [['background-color', c]] : null;
+        }
+        if ((m = tok.match(/^border-(.+)$/))) {
+          const c = resolveColor(m[1]);
+          return c ? [['border-color', c]] : null;
+        }
+        if ((m = tok.match(/^text-(.+)$/))) {
+          if (m[1] in FONT_SIZES) {
+            const [fs, lh] = FONT_SIZES[m[1]];
+            return [['font-size', fs], ['line-height', lh]];
+          }
+          const c = resolveColor(m[1]);
+          return c ? [['color', c]] : null;
+        }
+        if ((m = tok.match(/^font-(.+)$/))) {
+          return m[1] in FONT_WEIGHTS ? [['font-weight', FONT_WEIGHTS[m[1]]]] : null;
+        }
+        if ((m = tok.match(/^scale-(\d+)$/))) {
+          const s = (parseInt(m[1], 10) / 100).toFixed(2).replace(/\.00$/, '');
+          return [['transform', `scale(${s})`]];
+        }
+        if ((m = tok.match(/^opacity-(\d+)$/))) {
+          const o = Math.min(100, parseInt(m[1], 10)) / 100;
+          return [['opacity', String(o)]];
+        }
+        if ((m = tok.match(/^space-y-(.+)$/))) {
+          const val = resolveSpacing(m[1]);
+          return val ? [['gap', val]] : null;
+        }
+        return null;
+      }
+
+      const cssEscapeClass = (cls) => {
+        if (window.CSS && CSS.escape) return CSS.escape(cls);
+        return cls.replace(/[^a-zA-Z0-9_-]/g, '\\$&');
+      };
+
+      function compileClasses(rawString, scopeSelector, options = {}) {
+        const tokens = [...new Set(rawString.trim().split(/\s+/).filter(Boolean))];
+        const rules = [];
+        const unknown = [];
+        const minify = Boolean(options.minify);
+
+        for (const fullToken of tokens) {
+          const parts = [];
+          let buf = '';
+          let bracket = 0;
+          for (const ch of fullToken) {
+            if (ch === '[') bracket++;
+            if (ch === ']') bracket--;
+            if (ch === ':' && bracket === 0) {
+              parts.push(buf);
+              buf = '';
+            } else {
+              buf += ch;
+            }
+          }
+          const base = buf;
+          const decls = resolveBaseUtility(base);
+          if (!decls) {
+            unknown.push(fullToken);
+            continue;
+          }
+
+          let selector = `${scopeSelector} .${cssEscapeClass(fullToken)}`;
+          let wrapDark = false;
+          let wrapSm = false;
+          let wrapMd = false;
+
+          for (const mod of parts) {
+            if (mod === 'hover') selector += ':hover';
+            else if (mod === 'focus') selector += ':focus-visible';
+            else if (mod === 'dark') wrapDark = true;
+            else if (mod === 'sm') wrapSm = true;
+            else if (mod === 'md') wrapMd = true;
+          }
+
+          if (wrapDark) {
+            selector = `${scopeSelector}.preview-dark .${cssEscapeClass(fullToken)}`;
+            if (parts.includes('hover')) selector += ':hover';
+          }
+
+          const propStr = decls.map(([k, v]) => (minify ? `${k}:${v}` : `  ${k}: ${v};`)).join(minify ? ';' : '\n');
+          let rule = minify ? `${selector}{${propStr}}` : `${selector} {\n${propStr}\n}`;
+
+          // Human-readable output strips internal preview scope prefix
+          const displaySel = (wrapDark ? `.dark .${cssEscapeClass(fullToken)}` : `.${cssEscapeClass(fullToken)}`) +
+            (parts.includes('hover') ? ':hover' : '') +
+            (parts.includes('focus') ? ':focus-visible' : '');
+          let displayRule = minify ? `${displaySel}{${propStr}}` : `${displaySel} {\n${propStr}\n}`;
+
+          if (wrapSm) {
+            rule = `${scopeSelector}.is-wide-bp .${cssEscapeClass(fullToken)}${parts.includes('hover') ? ':hover' : ''} {\n${propStr}\n}`;
+            displayRule = `@media (min-width: 40rem) { ${displayRule} }`;
+          } else if (wrapMd) {
+            rule = `${scopeSelector}.is-wide-bp .${cssEscapeClass(fullToken)}${parts.includes('hover') ? ':hover' : ''} {\n${propStr}\n}`;
+            displayRule = `@media (min-width: 48rem) { ${displayRule} }`;
+          }
+
+          rules.push({ css: rule, display: displayRule, token: fullToken });
+        }
+
+        const scopedStyle = rules.length ? `@layer utilities {\n${rules.map((r) => r.css).join('\n')}\n}` : '';
+        const prettyDisplay = rules.length
+          ? (minify
+              ? `@layer utilities{${rules.map((r) => r.display).join('')}}`
+              : `@layer utilities {\n${rules.map((r) => '  ' + r.display.replace(/\n/g, '\n  ')).join('\n\n')}\n}`)
+          : '/* Add utility classes to emit CSS */';
+
+        return { scopedStyle, prettyDisplay, count: rules.length, unknown };
+      }
+
+      function escapeHtml(str) {
+        return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      }
+
+      function highlightCss(code) {
+        const esc = escapeHtml(code);
+        const tokenRe = /(\/\*[\s\S]*?\*\/)|(@(?:layer|media|theme))|(\.[a-zA-Z0-9_\\:\\[\]#.%+-]+(?:[ \t]+(?:\.[a-zA-Z0-9_\\:\\[\]#.%+-]+))?(?::[a-z-]+)?)(?=\s*\{)|([a-z-]+)(?=\s*:)/g;
+        return esc.replace(tokenRe, (match, com, at, sel, prop) => {
+          if (com) return `<span class="tk-com">${com}</span>`;
+          if (at) return `<span class="tk-at">${at}</span>`;
+          if (sel) return `<span class="tk-sel">${sel}</span>`;
+          if (prop) return `<span class="tk-prop">${prop}</span>`;
+          return match;
+        });
+      }
+
+      /* ---------------------------------------------------------------
+         10. Wire Hero Live Presets
+      --------------------------------------------------------------- */
+      const heroPresets = {
+        deploy: {
+          classes: 'flex flex-col gap-3 p-5 bg-white border rounded-xl shadow-md w-full max-w-sm transition hover:scale-105',
+          dark: false,
+          html: (cls) => `
+            <div class="${cls}">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;">
+                <strong style="font-size:0.95rem;color:#0f172a;">fast-api-billing</strong>
+                <span style="font-family:var(--font-mono);font-size:0.7rem;color:#047857;background:#ecfdf5;padding:0.16rem 0.5rem;border-radius:999px;font-weight:600;">deployed</span>
+              </div>
+              <p style="font-size:0.84rem;color:#475569;line-height:1.5;">
+                Built 42 Jinja templates into <code>4.8 KB</code> gzipped CSS in pure Python.
+              </p>
+              <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:0.72rem;color:#64748b;padding-top:0.5rem;border-top:1px solid rgba(15,23,42,0.1);">
+                <span>0 node modules</span>
+                <span>3.9 ms</span>
+              </div>
+            </div>`,
+        },
+        notice: {
+          classes: 'flex flex-col gap-2 p-5 bg-teal-700 text-white rounded-xl shadow-lg w-full max-w-sm',
+          dark: false,
+          html: (cls) => `
+            <div class="${cls}">
+              <div style="display:flex;align-items:center;justify-content:space-between;">
+                <span style="font-family:var(--font-mono);font-size:0.72rem;opacity:0.85;">pywind doctor</span>
+                <span style="font-family:var(--font-mono);font-size:0.72rem;">exit 0</span>
+              </div>
+              <strong style="font-size:1rem;">All 184 template classes valid</strong>
+              <span style="font-size:0.83rem;opacity:0.88;">Zero dynamic f-string gaps or stale CSS output detected.</span>
+            </div>`,
+        },
+        pricing: {
+          classes: 'flex flex-col gap-3 p-6 bg-slate-900 text-white border border-slate-700 rounded-2xl shadow-xl w-full max-w-xs',
+          dark: true,
+          html: (cls) => `
+            <div class="${cls}">
+              <span style="font-family:var(--font-mono);font-size:0.72rem;color:#eab053;">MIT LICENSE</span>
+              <div style="display:flex;align-items:baseline;gap:0.4rem;">
+                <strong style="font-size:1.9rem;letter-spacing:-0.04em;">$0</strong>
+                <span style="font-size:0.82rem;opacity:0.72;">forever · pure Python</span>
+              </div>
+              <p style="font-size:0.83rem;opacity:0.82;line-height:1.5;">
+                Ship inside commercial FastAPI, Django, and Flask apps with zero Node sidecars.
+              </p>
+            </div>`,
+        },
+      };
+
+      const heroSandbox = document.getElementById('hero-sandbox');
+      const heroPreviewArea = document.getElementById('hero-preview-area');
+      const heroStyleTag = document.getElementById('pw-hero-compiled');
+      const heroCssOut = document.getElementById('hero-css-out');
+      const heroStats = document.getElementById('hero-compile-stats');
+      const heroPresetBtns = [...document.querySelectorAll('[data-hero-preset]')];
+
+      function renderHeroPreset(name) {
+        const preset = heroPresets[name] || heroPresets.deploy;
+        const t0 = performance.now();
+        const compiled = compileClasses(preset.classes, '#hero-sandbox', { minify: false });
+        const elapsed = Math.max(0.2, performance.now() - t0).toFixed(1);
+
+        heroStyleTag.textContent = compiled.scopedStyle;
+        heroPreviewArea.classList.toggle('preview-dark', preset.dark);
+        heroSandbox.classList.toggle('preview-dark', preset.dark);
+        heroSandbox.innerHTML = preset.html(preset.classes);
+        heroCssOut.innerHTML = highlightCss(compiled.prettyDisplay);
+        heroStats.textContent = `${compiled.count} utilities · ${elapsed} ms`;
+
+        heroPresetBtns.forEach((b) => {
+          b.setAttribute('aria-pressed', String(b.dataset.heroPreset === name));
+        });
+      }
+
+      heroPresetBtns.forEach((btn) => {
+        btn.addEventListener('click', () => renderHeroPreset(btn.dataset.heroPreset));
+      });
+      renderHeroPreset('deploy');
+
+      /* ---------------------------------------------------------------
+         11. Wire Interactive Playground
+      --------------------------------------------------------------- */
+      const pgInput = document.getElementById('pg-class-input');
+      const pgTarget = document.getElementById('pg-target');
+      const pgSandbox = document.getElementById('pg-sandbox');
+      const pgWrap = document.getElementById('pg-preview-wrap');
+      const pgViewport = document.getElementById('pg-viewport');
+      const pgStyleTag = document.getElementById('pw-pg-compiled');
+      const pgCssCode = document.getElementById('pg-css-code');
+      const pgStats = document.getElementById('pg-stats');
+      const pgUnknown = document.getElementById('pg-unknown');
+      const pgDarkBtn = document.getElementById('pg-dark-toggle');
+      const pgMobileBtn = document.getElementById('pg-mobile-toggle');
+      const pgMinifyBtn = document.getElementById('pg-minify-toggle');
+      const pgResetBtn = document.getElementById('pg-reset-btn');
+      const pgChips = [...document.querySelectorAll('.token-chip')];
+      const DEFAULT_PG_CLASSES = 'flex flex-col gap-3 p-6 bg-white dark:bg-slate-900 border rounded-xl shadow-md max-w-sm';
+
+      let pgMinify = false;
+
+      function syncPlayground() {
+        const raw = pgInput.value;
+        const tokens = raw.trim().split(/\s+/).filter(Boolean);
+        const activeSet = new Set(tokens);
+        const compiled = compileClasses(raw, '#pg-sandbox', { minify: pgMinify });
+
+        pgStyleTag.textContent = compiled.scopedStyle;
+        pgTarget.className = raw;
+
+        const hasExplicitTextColor = tokens.some((t) => /^text-(?!xs|sm|base|lg|xl|2xl|3xl|left|center|right)/.test(t));
+        const isDarkPreview = pgWrap.classList.contains('preview-dark');
+        if (hasExplicitTextColor) {
+          pgTarget.style.color = '';
+        } else if (isDarkPreview && activeSet.has('dark:bg-slate-900')) {
+          pgTarget.style.color = '#edf1f4';
+        } else if (activeSet.has('bg-slate-900') || activeSet.has('bg-teal-700')) {
+          pgTarget.style.color = '#f8fafc';
+        } else {
+          pgTarget.style.color = '#0f172a';
+        }
+
+        pgCssCode.classList.toggle('is-minified', pgMinify);
+        pgCssCode.innerHTML = pgMinify ? escapeHtml(compiled.prettyDisplay) : highlightCss(compiled.prettyDisplay);
+        pgStats.textContent = `${compiled.count} rules · ${compiled.prettyDisplay.length} bytes`;
+        if (compiled.unknown.length) {
+          pgUnknown.className = 'pg-note-warn';
+          pgUnknown.textContent = `Simulated subset skipped: ${compiled.unknown.slice(0, 3).join(', ')}`;
+        } else {
+          pgUnknown.className = '';
+          pgUnknown.textContent = '0 unresolved tokens';
+        }
+
+        pgChips.forEach((chip) => {
+          chip.setAttribute('aria-pressed', String(activeSet.has(chip.dataset.tok)));
+        });
+      }
+
+      pgChips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const tok = chip.dataset.tok;
+          const group = chip.dataset.group;
+          let list = pgInput.value.trim().split(/\s+/).filter(Boolean);
+          const alreadyActive = list.includes(tok);
+          if (group) {
+            const siblings = new Set(
+              pgChips.filter((c) => c.dataset.group === group).map((c) => c.dataset.tok)
+            );
+            list = list.filter((item) => !siblings.has(item));
+          } else if (alreadyActive) {
+            list = list.filter((item) => item !== tok);
+          }
+          if (!alreadyActive) list.push(tok);
+          pgInput.value = list.join(' ');
+          syncPlayground();
+        });
+      });
+
+      pgInput.addEventListener('input', syncPlayground);
+
+      pgDarkBtn.addEventListener('click', () => {
+        const next = pgDarkBtn.getAttribute('aria-pressed') !== 'true';
+        pgDarkBtn.setAttribute('aria-pressed', String(next));
+        pgWrap.classList.toggle('preview-dark', next);
+        pgSandbox.classList.toggle('preview-dark', next);
+        syncPlayground();
+      });
+
+      pgMobileBtn.addEventListener('click', () => {
+        const next = pgMobileBtn.getAttribute('aria-pressed') !== 'true';
+        pgMobileBtn.setAttribute('aria-pressed', String(next));
+        pgViewport.classList.toggle('is-mobile', next);
+        pgSandbox.classList.toggle('is-wide-bp', !next);
+      });
+
+      pgMinifyBtn.addEventListener('click', () => {
+        pgMinify = !pgMinify;
+        pgMinifyBtn.setAttribute('aria-pressed', String(pgMinify));
+        syncPlayground();
+      });
+
+      pgResetBtn.addEventListener('click', () => {
+        pgInput.value = DEFAULT_PG_CLASSES;
+        syncPlayground();
+      });
+
+      pgSandbox.classList.add('is-wide-bp');
+      syncPlayground();
+    })();
+  </script>
+</body>
+</html>
