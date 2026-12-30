@@ -1,6 +1,6 @@
 # pywind-site
 
-Single-file, zero-dependency HTML landing page for **[PyWind](https://github.com/TitanHold/PyWind)** (`pywind-css`, import/CLI `pywind`), a pure-Python rewrite of Tailwind CSS v4.
+Single-file, zero-dependency HTML landing page for **[PyWind](https://github.com/TitanHold/PyWind)** (`pywind-css`, import/CLI `pywind`), a pure-Python rewrite of Tailwind CSS v4 — hosted live at **[pywind.titanhold.ca](https://pywind.titanhold.ca/)**.
 
 ## Features
 
@@ -13,13 +13,22 @@ Single-file, zero-dependency HTML landing page for **[PyWind](https://github.com
 >
 > The in-browser playground on this page simulates a subset of utility rules client-side in JavaScript (the Python compiler differs on details like `--color-black`, `focus:` vs `focus-visible:`, and `space-y-*`). Benchmark timings and wheel sizes shown on the page match measured `TitanHold/PyWind` results from `benchmarks/bench_incremental.py`.
 
-## Preview locally
+## Preview & Verification
 
-Open `index.html` directly, or serve it with Python:
+Verify CSP hash parity and headers, then open `index.html` directly or serve locally:
 
 ```bash
+python3 scripts/verify-site.py
 python3 -m http.server 8000
 ```
+
+## GitHub Actions Deployment
+
+[`deploy.yml`](.github/workflows/deploy.yml) deploys the allowlisted static bundle (`index.html`, `_headers`, `robots.txt`) to Cloudflare Pages project `pywind-site` (**[pywind.titanhold.ca](https://pywind.titanhold.ca/)**) inside the `production` GitHub Environment.
+
+Required `production` environment secrets:
+- `CLOUDFLARE_ACCOUNT_ID`
+- `CLOUDFLARE_API_TOKEN` — Cloudflare Account API Token scoped strictly to `Account -> Cloudflare Pages -> Edit`.
 
 ## License
 
