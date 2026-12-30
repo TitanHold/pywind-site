@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PyWind — Utility-first CSS, compiled in pure Python</title>
-  <meta name="description" content="PyWind is a pure-Python rewrite of Tailwind CSS. Zero Node.js, zero binary downloads, native @layer CSS output, and sub-5ms incremental rebuilds for FastAPI, Django, Flask, and FastHTML.">
+  <meta name="description" content="PyWind (pywind-css) is a pure-Python rewrite of Tailwind CSS v4. Zero Node.js, zero binary downloads, native @layer CSS output, and ~18 ms warm incremental rebuilds for FastAPI, Django, Flask, and FastHTML.">
   <meta name="color-scheme" content="light dark">
   <script>
     try {
@@ -924,7 +924,7 @@
         flex-wrap: wrap;
         align-items: center;
         gap: 0.45rem 0.55rem;
-        max-inline-size: 30rem;
+        max-inline-size: 38rem;
         inline-size: 100%;
         box-sizing: border-box;
         padding: 0.45rem 0.5rem 0.45rem 0.9rem;
@@ -950,10 +950,22 @@
       .install-strip code {
         flex: 1;
         min-inline-size: 0;
-        font-size: 0.9rem;
+        font-size: 0.84rem;
         color: var(--code-fg);
         overflow-x: auto;
         white-space: nowrap;
+      }
+
+      .install-note {
+        font-size: 0.78rem;
+        line-height: 1.5;
+        color: var(--ink-subtle);
+        max-inline-size: 38rem;
+      }
+
+      .install-note code {
+        font-size: 0.75rem;
+        color: var(--ink-muted);
       }
 
       .install-tabs {
@@ -2112,7 +2124,7 @@
           <circle cx="22.8" cy="9.6" r="2.1" fill="var(--brass)"></circle>
         </svg>
         <span>PyWind</span>
-        <span class="logo-tag">v0.9</span>
+        <span class="logo-tag">0.1.0</span>
       </a>
 
       <nav class="site-nav" aria-label="Primary">
@@ -2171,7 +2183,7 @@
         <div class="hero-copy">
           <div class="hero-eyebrow">
             <span>PURE PYTHON · TAILWIND V4 GRAMMAR</span>
-            <span class="ver">v0.9.4</span>
+            <span class="ver">0.1.0 Alpha</span>
           </div>
 
           <h1>Utility-first CSS, compiled in pure Python.</h1>
@@ -2188,7 +2200,7 @@
               <button type="button" class="install-tab" role="tab" aria-selected="false" data-pm="poetry">poetry</button>
             </div>
             <span class="pm-prompt" aria-hidden="true">$</span>
-            <code id="hero-install-cmd">pip install pywind</code>
+            <code id="hero-install-cmd">pip install git+https://github.com/TitanHold/PyWind.git</code>
             <span class="copy">
               <button type="button" class="copy-button" command="--copy" commandfor="hero-install-cmd" aria-label="Copy install command">
                 <svg class="icon-copy" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
@@ -2197,16 +2209,20 @@
               <span class="copy-tip" role="status"></span>
             </span>
           </div>
+          <p class="install-note">
+            Alpha — install from the SHA-256 Git repo (Git ≥ 2.41). Planned PyPI name is <code>pywind-css</code> (not yet published; do not run <code>pip install pywind</code>, which is an unrelated 2017 package).
+          </p>
 
           <div class="hero-actions">
             <a class="btn btn-primary" href="#playground">Try Live Playground</a>
+            <a class="btn btn-secondary" href="https://github.com/TitanHold/PyWind">View on GitHub</a>
             <button type="button" class="btn btn-secondary" id="open-spec-btn">Release Spec &amp; Notes</button>
           </div>
 
           <div class="hero-meta">
-            <span>Python 3.11+</span>
-            <span>MIT License</span>
-            <span>Zero runtime C/Node deps</span>
+            <span>Python 3.11–3.13 (CI)</span>
+            <span>1,637 tests · 93% cov</span>
+            <span>CI + CodeQL passing</span>
             <span>Includes <code>tw_merge()</code></span>
           </div>
         </div>
@@ -2246,12 +2262,12 @@
             <dd class="metric-val">0</dd>
           </div>
           <div class="metric-cell">
-            <dt class="metric-label">Pure-Python wheel size</dt>
-            <dd class="metric-val">180 KB</dd>
+            <dt class="metric-label">Pure-Python <code>pywind-css</code> wheel</dt>
+            <dd class="metric-val">~287 KiB</dd>
           </div>
           <div class="metric-cell">
-            <dt class="metric-label">Median incremental rebuild</dt>
-            <dd class="metric-val">4.2 ms</dd>
+            <dt class="metric-label">50-template single-edit rebuild</dt>
+            <dd class="metric-val">~18 ms</dd>
           </div>
           <div class="metric-cell">
             <dt class="metric-label">Native CSS cascade layer output</dt>
@@ -2737,13 +2753,13 @@ $ pywind watch --poll-interval <span class="tk-num">0.2</span></code></pre>
               </tr>
               <tr>
                 <th scope="row">Install footprint</th>
-                <td class="col-pywind" data-col="PyWind">180 KB wheel</td>
-                <td data-col="Node + CLI">~185 MB (node_modules)</td>
-                <td data-col="Binary Wrapper">~42–95 MB per arch</td>
+                <td class="col-pywind" data-col="PyWind">~287 KiB wheel</td>
+                <td data-col="Node + CLI">~185 MB (typical est.)</td>
+                <td data-col="Binary Wrapper">~42–95 MB (typical est.)</td>
               </tr>
               <tr>
-                <th scope="row">Air-gapped / Alpine / WASM</th>
-                <td class="col-pywind" data-col="PyWind"><span class="status-mark status-yes">✓ Works everywhere</span></td>
+                <th scope="row">Air-gapped / Alpine musl</th>
+                <td class="col-pywind" data-col="PyWind"><span class="status-mark status-yes">✓ Pure Python (no binary)</span></td>
                 <td data-col="Node + CLI"><span class="status-mark status-mid">~ Needs node image</span></td>
                 <td data-col="Binary Wrapper"><span class="status-mark status-no">✕ Fails without glibc/net</span></td>
               </tr>
@@ -2766,10 +2782,10 @@ $ pywind watch --poll-interval <span class="tk-num">0.2</span></code></pre>
                 <td data-col="Binary Wrapper"><span class="status-mark status-yes">✓ Native output</span></td>
               </tr>
               <tr>
-                <th scope="row">Clean-slate build (500 templates)</th>
-                <td class="col-pywind" data-col="PyWind">~38 ms</td>
-                <td data-col="Node + CLI">~290 ms (incl. startup)</td>
-                <td data-col="Binary Wrapper">~26 ms</td>
+                <th scope="row">Cold build (50 / 200 templates)</th>
+                <td class="col-pywind" data-col="PyWind">24.3 ms / 61.4 ms</td>
+                <td data-col="Node + CLI">— (not measured here)</td>
+                <td data-col="Binary Wrapper">— (not measured here)</td>
               </tr>
             </tbody>
           </table>
@@ -2777,39 +2793,47 @@ $ pywind watch --poll-interval <span class="tk-num">0.2</span></code></pre>
 
         <div class="bench-grid reveal">
           <div class="bench-panel">
-            <h3><span>Docker CI install footprint</span><span class="bench-unit">lower is better</span></h3>
+            <h3><span>Package footprint (CI install)</span><span class="bench-unit">lower is better</span></h3>
             <div class="bench-row">
-              <div class="bench-meta"><strong>PyWind wheel</strong><span>0.18 MB</span></div>
+              <div class="bench-meta"><strong>PyWind wheel (<code>pywind-css</code> 0.1.0)</strong><span>~287 KiB</span></div>
               <div class="bench-track"><div class="bench-fill is-pywind" style="--pct: 1.5%;"></div></div>
             </div>
             <div class="bench-row">
-              <div class="bench-meta"><span>Standalone binary wrapper</span><span>54 MB</span></div>
+              <div class="bench-meta"><span>Standalone binary wrapper (est.)</span><span>~54 MB</span></div>
               <div class="bench-track"><div class="bench-fill is-alt" style="--pct: 29%;"></div></div>
             </div>
             <div class="bench-row">
-              <div class="bench-meta"><span>Node.js + npm toolchain</span><span>185 MB</span></div>
+              <div class="bench-meta"><span>Node.js + npm toolchain (est.)</span><span>~185 MB</span></div>
               <div class="bench-track"><div class="bench-fill" style="--pct: 100%;"></div></div>
             </div>
           </div>
 
           <div class="bench-panel">
-            <h3><span>Incremental single-file rebuild</span><span class="bench-unit">milliseconds · lower is better</span></h3>
+            <h3><span>Measured PyWind rebuild times</span><span class="bench-unit">milliseconds · lower is better</span></h3>
             <div class="bench-row">
-              <div class="bench-meta"><strong>PyWind (cached lexer)</strong><span>4.2 ms</span></div>
-              <div class="bench-track"><div class="bench-fill is-pywind" style="--pct: 11%;"></div></div>
+              <div class="bench-meta"><span>50 templates · zero-change warm</span><span>16.9 ms</span></div>
+              <div class="bench-track"><div class="bench-fill is-alt" style="--pct: 28%;"></div></div>
             </div>
             <div class="bench-row">
-              <div class="bench-meta"><span>Standalone CLI subprocess</span><span>26 ms</span></div>
-              <div class="bench-track"><div class="bench-fill is-alt" style="--pct: 68%;"></div></div>
+              <div class="bench-meta"><strong>50 templates · single-edit warm</strong><span>18.0 ms</span></div>
+              <div class="bench-track"><div class="bench-fill is-pywind" style="--pct: 29%;"></div></div>
             </div>
             <div class="bench-row">
-              <div class="bench-meta"><span>PostCSS + Node watcher</span><span>38 ms</span></div>
+              <div class="bench-meta"><span>50 templates · cold build</span><span>24.3 ms</span></div>
+              <div class="bench-track"><div class="bench-fill" style="--pct: 40%;"></div></div>
+            </div>
+            <div class="bench-row">
+              <div class="bench-meta"><strong>200 templates · single-edit warm</strong><span>34.7 ms</span></div>
+              <div class="bench-track"><div class="bench-fill is-pywind" style="--pct: 57%;"></div></div>
+            </div>
+            <div class="bench-row">
+              <div class="bench-meta"><span>200 templates · cold build</span><span>61.4 ms</span></div>
               <div class="bench-track"><div class="bench-fill" style="--pct: 100%;"></div></div>
             </div>
           </div>
         </div>
         <p class="bench-note">
-          Representative illustrative measurements for a medium 500-template Python web app (Python 3.12, Linux x86_64). Large 10,000-file monorepos may still prefer Rust Oxide for maximum full-rebuild throughput.
+          PyWind timings measured with <code>benchmarks/bench_incremental.py</code> on Intel Xeon Platinum 8581C @ 2.10 GHz (4 vCPU, x86_64, Linux 6.18.65, Python 3.12.16); warm rebuilds reuse in-memory <code>CandidateCache</code> (excluding disk cache load/save and atomic file writes). Wheel size (<code>pywind_css-0.1.0-py3-none-any.whl</code>, ~287 KiB; sdist ~567 KiB) is measured; Node/binary footprints are typical order-of-magnitude estimates. Large 10,000-file monorepos may still prefer Rust Oxide for maximum full-rebuild throughput.
         </p>
       </div>
     </section>
@@ -2829,7 +2853,7 @@ $ pywind watch --poll-interval <span class="tk-num">0.2</span></code></pre>
           <article class="feature-item">
             <span class="feature-tag">01 / portability</span>
             <h3>Pure Python, zero post-install scripts</h3>
-            <p>Installs offline on Linux, macOS, Windows, Alpine musl, ARM64 edge nodes, and Pyodide/WASM without downloading platform executables.</p>
+            <p>Pure Python with zero platform executables—suitable for Linux, macOS, Windows, Alpine musl, and ARM64 (CI-tested on CPython 3.11–3.13).</p>
           </article>
 
           <article class="feature-item">
@@ -2852,8 +2876,8 @@ $ pywind watch --poll-interval <span class="tk-num">0.2</span></code></pre>
 
           <article class="feature-item">
             <span class="feature-tag">05 / dev loop</span>
-            <h3>Incremental sub-5ms rebuilds</h3>
-            <p>Keeps parsed rule graphs hot inside your Python dev server process. Optional <code>watchfiles</code> extra gives OS-native file events on large projects.</p>
+            <h3>Incremental cached rebuilds</h3>
+            <p>Reuses an in-memory <code>mtime + size + blake2b</code> candidate cache inside your Python process (~18 ms at 50 templates, ~35 ms at 200 templates). Optional <code>pywind-css[watch]</code> adds OS-native file events.</p>
           </article>
 
           <article class="feature-item">
@@ -2886,8 +2910,10 @@ $ pywind watch --poll-interval <span class="tk-num">0.2</span></code></pre>
                 </button>
                 <span class="copy-tip" role="status"></span>
               </span></span></div>
-              <pre tabindex="0" class="code-scroll"><code id="code-qs-install">uv add pywind
-# or: pip install pywind
+              <pre tabindex="0" class="code-scroll"><code id="code-qs-install"># Alpha: pywind-css (not yet on PyPI; Git &gt;= 2.41 for SHA-256)
+git clone https://github.com/TitanHold/PyWind.git
+cd PyWind
+uv pip install -e ".[dev]"   # or: pip install -e .
 
 pywind init
 pywind build -i styles/input.css -o static/app.css --minify</code></pre>
@@ -2919,13 +2945,13 @@ pywind build -i styles/input.css -o static/app.css --minify</code></pre>
               <summary><span class="summary-text"><code>pywind build</code> — One-shot production compile</span></summary>
               <div class="accordion-body">
                 <p>Scans configured source globs, resolves all used utilities and <code>@theme</code> variables, and writes deterministic CSS.</p>
-                <p>Flags: <code>-i/--input</code>, <code>-o/--output</code>, <code>--minify</code>, <code>--check</code> (exits non-zero if committed CSS is stale), <code>--report</code> (prints bundle size and top utilities).</p>
+                <p>Flags: <code>-i/--input</code>, <code>-o/--output</code>, <code>--minify</code>, <code>--check</code> (exits non-zero if committed CSS is stale), <code>--report</code> (prints bundle size and top utilities), <code>--sourcemap [MODE_OR_PATH]</code> (Source Map v3).</p>
               </div>
             </details>
             <details name="cli-ref">
               <summary><span class="summary-text"><code>pywind watch</code> — Incremental dev watcher</span></summary>
               <div class="accordion-body">
-                <p>Watches HTML, Jinja, Markdown, and Python files for edits. Uses native OS events when <code>pywind[watch]</code> is installed, falling back to lightweight mtime polling with zero extra dependencies.</p>
+                <p>Watches HTML, Jinja, Markdown, and Python files for edits. Select <code>--backend {auto,watchfiles,poll}</code> and <code>--poll-interval</code>; uses native OS events when <code>pywind-css[watch]</code> is installed, falling back to lightweight polling with zero extra dependencies.</p>
               </div>
             </details>
             <details name="cli-ref">
@@ -2958,13 +2984,13 @@ pywind build -i styles/input.css -o static/app.css --minify</code></pre>
             <summary><span class="summary-text">How is PyWind different from pytailwindcss?</span></summary>
             <div class="accordion-body">
               <p>Wrapper packages download Tailwind's prebuilt Rust/Node standalone binary on first run, which still leaves you managing architecture-specific executables, glibc/musl quirks, and network access during Docker builds.</p>
-              <p>PyWind is the compiler itself, implemented in pure Python—installing as a tiny 180 KB universal wheel with zero external binaries.</p>
+              <p>PyWind is the compiler itself, implemented in pure Python—built as a <code>~287 KiB</code> universal wheel (<code>pywind-css</code>, zero runtime dependencies; Python import and CLI stay <code>pywind</code>).</p>
             </div>
           </details>
           <details name="faq">
             <summary><span class="summary-text">How fast is pure Python compared to Tailwind's Rust engine?</span></summary>
             <div class="accordion-body">
-              <p>For typical Python web applications (50 to 1,000 templates), PyWind's cached scanner finishes incremental rebuilds in under 5 ms—imperceptible during development. For huge 10,000+ file monorepos with thousands of cold CI builds, Tailwind's native Rust engine will still win on raw cold throughput.</p>
+              <p>In reproducible benchmarks (<code>benchmarks/bench_incremental.py</code>), PyWind's in-memory cached scanner completes single-edit warm rebuilds in <code>~18 ms</code> at 50 templates and <code>~35 ms</code> at 200 templates (cold builds: <code>24.3 ms</code> / <code>61.4 ms</code>). For huge 10,000+ file monorepos with uncached CI builds, Tailwind's native Rust engine will still win on raw cold throughput.</p>
             </div>
           </details>
           <details name="faq">
@@ -2982,7 +3008,7 @@ pywind build -i styles/input.css -o static/app.css --minify</code></pre>
           <details name="faq">
             <summary><span class="summary-text">Which Python versions and platforms are supported?</span></summary>
             <div class="accordion-body">
-              <p>Python 3.11, 3.12, 3.13, and 3.14 on CPython, PyPy, Alpine Linux (musl), ARM64, macOS, Windows, and Pyodide/WebAssembly.</p>
+              <p>Python 3.11+ (<code>requires-python = "&gt;=3.11"</code>). Live CI runs on CPython 3.11, 3.12, and 3.13 on Linux x86_64. Because it is pure Python with zero binary dependencies, it ships no platform-specific executables.</p>
             </div>
           </details>
         </section>
@@ -2995,19 +3021,23 @@ pywind build -i styles/input.css -o static/app.css --minify</code></pre>
         <h2>Keep your Python stack simple.</h2>
         <p>One language, one virtualenv, one <code>pyproject.toml</code>—and crisp utility-first CSS compiled in milliseconds.</p>
         <div class="hero-actions">
-          <div class="install-strip code-surface" style="max-inline-size:22rem;">
+          <div class="install-strip code-surface">
             <span class="pm-prompt" aria-hidden="true">$</span>
-            <code id="cta-install-cmd">pip install pywind</code>
+            <code id="cta-install-cmd">pip install git+https://github.com/TitanHold/PyWind.git</code>
             <span class="copy">
-              <button type="button" class="copy-button" command="--copy" commandfor="cta-install-cmd" aria-label="Copy pip install pywind command">
+              <button type="button" class="copy-button" command="--copy" commandfor="cta-install-cmd" aria-label="Copy git install command for PyWind">
                 <svg class="icon-copy" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
                 <svg class="icon-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
               </button>
               <span class="copy-tip" role="status"></span>
             </span>
           </div>
+          <a class="btn btn-secondary" href="https://github.com/TitanHold/PyWind">View on GitHub</a>
           <a class="btn btn-secondary" href="#playground">Back to Playground</a>
         </div>
+        <p class="install-note">
+          Planned PyPI package name: <code>pywind-css</code> (not yet published during Alpha). Requires Git ≥ 2.41 for SHA-256 cloning.
+        </p>
       </div>
     </section>
   </main>
@@ -3030,11 +3060,12 @@ pywind build -i styles/input.css -o static/app.css --minify</code></pre>
         <a href="#benchmarks">Benchmarks</a>
         <a href="#install">CLI Reference</a>
         <a href="#faq">FAQ</a>
+        <a href="https://github.com/TitanHold/PyWind">GitHub</a>
       </nav>
 
       <div class="footer-note">
-        <span>© 2026 PyWind · Released under the MIT License</span>
-        <span>Single-file interactive landing page — the live compiler above runs client-side in JavaScript to preview PyWind syntax.</span>
+        <span>© 2026 TitanHold · Released under the MIT License</span>
+        <span>PyWind 0.1.0 Alpha (<code>pywind-css</code>) — the playground runs a small JS subset (the Python compiler differs on <code>--color-black</code>, <code>focus:</code> vs <code>focus-visible:</code>, and <code>space-y-*</code>).</span>
       </div>
     </div>
   </footer>
@@ -3042,23 +3073,25 @@ pywind build -i styles/input.css -o static/app.css --minify</code></pre>
   <!-- Release Spec & Notes Native Modal Dialog -->
   <dialog class="pw-dialog" id="spec-dialog" closedby="any" aria-labelledby="spec-dialog-title">
     <div class="dialog-head">
-      <h2 id="spec-dialog-title">PyWind v0.9.4 — Spec &amp; Roadmap</h2>
+      <h2 id="spec-dialog-title">PyWind v0.1.0 (Alpha) — Spec &amp; Roadmap</h2>
       <form method="dialog">
         <button type="submit" class="btn btn-ghost btn-sm" aria-label="Close release spec dialog">Close</button>
       </form>
     </div>
     <div class="dialog-body">
       <p>
-        PyWind is a pure-Python concept rewrite of Tailwind's utility-first CSS compiler, designed to keep Python web apps free of Node.js toolchains and downloaded platform binaries.
+        PyWind (<code>pywind-css</code>; import and CLI <code>pywind</code>) is a pure-Python rewrite of Tailwind CSS v4 with zero runtime dependencies, hosted as a SHA-256 repository at <a href="https://github.com/TitanHold/PyWind">TitanHold/PyWind</a>. PyPI publication as <code>pywind-css</code> is planned — do not run <code>pip install pywind</code> (occupied since 2017 by an unrelated package).
       </p>
       <ul class="dialog-list">
-        <li><strong>Core grammar:</strong> <code>@theme</code>, <code>@layer</code>, <code>@utility</code>, <code>@source</code>, spacing scale, color tokens, and arbitrary value brackets.</li>
-        <li><strong>Included utilities:</strong> <code>pywind.compile()</code>, <code>pywind.tw_merge()</code>, ASGI/WSGI dev middleware, Django staticfiles hook, and <code>pywind doctor</code>.</li>
-        <li><strong>Roadmap (v1.0):</strong> Source-map emission, incremental CSS variable pruning, and official plugin hooks for HTMX transition states.</li>
-        <li><strong>Browser demo note:</strong> The interactive compiler on this page runs a lightweight JavaScript subset of PyWind's rule resolver locally with zero external network calls.</li>
+        <li><strong>Core grammar:</strong> <code>@theme</code>, <code>@layer</code>, <code>@utility</code>, <code>@custom-variant</code>, <code>@source</code>, <code>@apply</code>, <code>@reference</code>, build-time functions (<code>--spacing()</code>, <code>--alpha()</code>, <code>--theme()</code>), spacing scale, color tokens, and arbitrary value brackets.</li>
+        <li><strong>Included in 0.1.0:</strong> <code>pywind.compile()</code>, <code>pywind.tw_merge()</code> / <code>tw()</code> (<code>tailwind-merge@3.7.3</code> parity), optional <strong>Source Map v3</strong> (<code>sourcemap=True</code>, <code>"inline"</code>, or path), ASGI/WSGI/Django/Flask/FastHTML integrations, and the <code>pywind</code> CLI (<code>init</code>, <code>build</code>, <code>watch</code>, <code>doctor</code>).</li>
+        <li><strong>CI verification:</strong> GitHub Actions <strong>CI</strong> (<code>1,637 passed, 2 skipped</code> on Python 3.12 &amp; 3.13; <code>1,636 passed, 3 skipped</code> on Python 3.11; <code>93%</code> coverage; Ruff, mypy, zero-dep wheel smoke) and <strong>CodeQL</strong> (<code>python</code> + <code>actions</code>) passing on <code>1b9e2be</code>.</li>
+        <li><strong>Roadmap (v1.0):</strong> Incremental CSS variable pruning and HTMX transition-state plugin hooks.</li>
+        <li><strong>Browser demo note:</strong> The interactive compiler on this page runs a lightweight JavaScript subset locally with zero external network calls.</li>
       </ul>
     </div>
     <div class="dialog-foot">
+      <a class="btn btn-secondary btn-sm" href="https://github.com/TitanHold/PyWind">View on GitHub</a>
       <form method="dialog">
         <button type="submit" class="btn btn-primary btn-sm">Got it</button>
       </form>
@@ -3379,9 +3412,9 @@ pywind build -i styles/input.css -o static/app.css --minify</code></pre>
          7. Hero Install Package Manager Switcher
       --------------------------------------------------------------- */
       const pmCmds = {
-        pip: 'pip install pywind',
-        uv: 'uv add pywind',
-        poetry: 'poetry add pywind',
+        pip: 'pip install git+https://github.com/TitanHold/PyWind.git',
+        uv: 'uv add git+https://github.com/TitanHold/PyWind.git',
+        poetry: 'poetry add git+https://github.com/TitanHold/PyWind.git',
       };
       const installCmdEl = document.getElementById('hero-install-cmd');
       const pmTabs = [...document.querySelectorAll('.install-tab')];
