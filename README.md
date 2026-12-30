@@ -9,7 +9,7 @@ Single-file, zero-dependency HTML landing page for **[PyWind](https://github.com
 - **Framework integration examples** — FastAPI + Jinja2, Django, Flask, FastHTML, and CLI/CI.
 - **Accessible & responsive** — light/dark theme toggle, responsive popover navigation, scrollspy indicator, keyboard-navigable tabs, responsive comparison table, CLI reference, FAQ accordions, Release Spec dialog, and reduced-motion support.
 
-> **Note:** The companion compiler lives at **[TitanHold/PyWind](https://github.com/TitanHold/PyWind)** (`0.1.0` Alpha, SHA-256 Git repository). It is configured to publish on PyPI as **`pywind-css`** (not yet published — do **not** run `pip install pywind`, which is an unrelated 2017 package).
+> **Note:** The companion compiler lives at **[TitanHold/PyWind](https://github.com/TitanHold/PyWind)** ([docs wiki](https://github.com/TitanHold/PyWind/wiki)) and is published on PyPI as **[`pywind-css` `0.1.0`](https://pypi.org/project/pywind-css/0.1.0/)** (`pip install pywind-css` — do **not** run `pip install pywind`, which is an unrelated 2017 package). Source clones require Git ≥ 2.41 for SHA-256.
 >
 > The in-browser playground on this page simulates a subset of utility rules client-side in JavaScript (the Python compiler differs on details like `--color-black`, `focus:` vs `focus-visible:`, and `space-y-*`). Benchmark timings and wheel sizes shown on the page match measured `TitanHold/PyWind` results from `benchmarks/bench_incremental.py`.
 

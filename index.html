@@ -2200,7 +2200,7 @@
               <button type="button" class="install-tab" role="tab" aria-selected="false" data-pm="poetry">poetry</button>
             </div>
             <span class="pm-prompt" aria-hidden="true">$</span>
-            <code id="hero-install-cmd">pip install git+https://github.com/TitanHold/PyWind.git</code>
+            <code id="hero-install-cmd">pip install pywind-css</code>
             <span class="copy">
               <button type="button" class="copy-button" command="--copy" commandfor="hero-install-cmd" aria-label="Copy install command">
                 <svg class="icon-copy" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
@@ -2210,7 +2210,7 @@
             </span>
           </div>
           <p class="install-note">
-            Alpha — install from the SHA-256 Git repo (Git ≥ 2.41). Planned PyPI name is <code>pywind-css</code> (not yet published; do not run <code>pip install pywind</code>, which is an unrelated 2017 package).
+            Now on <a href="https://pypi.org/project/pywind-css/0.1.0/">PyPI as <code>pywind-css</code></a> (import &amp; CLI stay <code>pywind</code>). Do not run <code>pip install pywind</code>, which is an unrelated 2017 package.
           </p>
 
           <div class="hero-actions">
@@ -2910,10 +2910,8 @@ $ pywind watch --poll-interval <span class="tk-num">0.2</span></code></pre>
                 </button>
                 <span class="copy-tip" role="status"></span>
               </span></span></div>
-              <pre tabindex="0" class="code-scroll"><code id="code-qs-install"># Alpha: pywind-css (not yet on PyPI; Git &gt;= 2.41 for SHA-256)
-git clone https://github.com/TitanHold/PyWind.git
-cd PyWind
-uv pip install -e ".[dev]"   # or: pip install -e .
+              <pre tabindex="0" class="code-scroll"><code id="code-qs-install">uv add pywind-css
+# or: pip install pywind-css
 
 pywind init
 pywind build -i styles/input.css -o static/app.css --minify</code></pre>
@@ -3023,9 +3021,9 @@ pywind build -i styles/input.css -o static/app.css --minify</code></pre>
         <div class="hero-actions">
           <div class="install-strip code-surface">
             <span class="pm-prompt" aria-hidden="true">$</span>
-            <code id="cta-install-cmd">pip install git+https://github.com/TitanHold/PyWind.git</code>
+            <code id="cta-install-cmd">pip install pywind-css</code>
             <span class="copy">
-              <button type="button" class="copy-button" command="--copy" commandfor="cta-install-cmd" aria-label="Copy git install command for PyWind">
+              <button type="button" class="copy-button" command="--copy" commandfor="cta-install-cmd" aria-label="Copy pip install pywind-css command">
                 <svg class="icon-copy" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
                 <svg class="icon-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
               </button>
@@ -3036,7 +3034,7 @@ pywind build -i styles/input.css -o static/app.css --minify</code></pre>
           <a class="btn btn-secondary" href="#playground">Back to Playground</a>
         </div>
         <p class="install-note">
-          Planned PyPI package name: <code>pywind-css</code> (not yet published during Alpha). Requires Git ≥ 2.41 for SHA-256 cloning.
+          Published on <a href="https://pypi.org/project/pywind-css/0.1.0/">PyPI as <code>pywind-css</code></a> · Full docs on the <a href="https://github.com/TitanHold/PyWind/wiki">GitHub Wiki</a>.
         </p>
       </div>
     </section>
@@ -3060,6 +3058,8 @@ pywind build -i styles/input.css -o static/app.css --minify</code></pre>
         <a href="#benchmarks">Benchmarks</a>
         <a href="#install">CLI Reference</a>
         <a href="#faq">FAQ</a>
+        <a href="https://github.com/TitanHold/PyWind/wiki">Docs</a>
+        <a href="https://pypi.org/project/pywind-css/">PyPI</a>
         <a href="https://github.com/TitanHold/PyWind">GitHub</a>
       </nav>
 
@@ -3080,12 +3080,12 @@ pywind build -i styles/input.css -o static/app.css --minify</code></pre>
     </div>
     <div class="dialog-body">
       <p>
-        PyWind (<code>pywind-css</code>; import and CLI <code>pywind</code>) is a pure-Python rewrite of Tailwind CSS v4 with zero runtime dependencies, hosted as a SHA-256 repository at <a href="https://github.com/TitanHold/PyWind">TitanHold/PyWind</a>. PyPI publication as <code>pywind-css</code> is planned — do not run <code>pip install pywind</code> (occupied since 2017 by an unrelated package).
+        PyWind (<code>pywind-css</code>; import and CLI <code>pywind</code>) is a pure-Python rewrite of Tailwind CSS v4 with zero runtime dependencies, published on <a href="https://pypi.org/project/pywind-css/0.1.0/">PyPI (<code>0.1.0</code>)</a> with PEP 740 attestations and hosted at <a href="https://github.com/TitanHold/PyWind">TitanHold/PyWind</a> (<a href="https://github.com/TitanHold/PyWind/wiki">docs wiki</a>). Do not run <code>pip install pywind</code> (occupied since 2017 by an unrelated package).
       </p>
       <ul class="dialog-list">
         <li><strong>Core grammar:</strong> <code>@theme</code>, <code>@layer</code>, <code>@utility</code>, <code>@custom-variant</code>, <code>@source</code>, <code>@apply</code>, <code>@reference</code>, build-time functions (<code>--spacing()</code>, <code>--alpha()</code>, <code>--theme()</code>), spacing scale, color tokens, and arbitrary value brackets.</li>
         <li><strong>Included in 0.1.0:</strong> <code>pywind.compile()</code>, <code>pywind.tw_merge()</code> / <code>tw()</code> (<code>tailwind-merge@3.7.3</code> parity), optional <strong>Source Map v3</strong> (<code>sourcemap=True</code>, <code>"inline"</code>, or path), ASGI/WSGI/Django/Flask/FastHTML integrations, and the <code>pywind</code> CLI (<code>init</code>, <code>build</code>, <code>watch</code>, <code>doctor</code>).</li>
-        <li><strong>CI verification:</strong> GitHub Actions <strong>CI</strong> (<code>1,637 passed, 2 skipped</code> on Python 3.12 &amp; 3.13; <code>1,636 passed, 3 skipped</code> on Python 3.11; <code>93%</code> coverage; Ruff, mypy, zero-dep wheel smoke) and <strong>CodeQL</strong> (<code>python</code> + <code>actions</code>) passing on <code>1b9e2be</code>.</li>
+        <li><strong>Release &amp; CI verification:</strong> Published as <a href="https://github.com/TitanHold/PyWind/releases/tag/v0.1.0"><code>v0.1.0</code></a> on PyPI via Trusted Publishing; GitHub Actions <strong>CI</strong> (<code>1,637 passed, 2 skipped</code> on Python 3.12 &amp; 3.13; <code>1,636 passed, 3 skipped</code> on Python 3.11; <code>93.22%</code> / <code>93.18%</code> coverage; Ruff, mypy, zero-dep wheel smoke) and <strong>CodeQL</strong> passing on <code>bf311a5</code>.</li>
         <li><strong>Roadmap (v1.0):</strong> Incremental CSS variable pruning and HTMX transition-state plugin hooks.</li>
         <li><strong>Browser demo note:</strong> The interactive compiler on this page runs a lightweight JavaScript subset locally with zero external network calls.</li>
       </ul>
@@ -3412,9 +3412,9 @@ pywind build -i styles/input.css -o static/app.css --minify</code></pre>
          7. Hero Install Package Manager Switcher
       --------------------------------------------------------------- */
       const pmCmds = {
-        pip: 'pip install git+https://github.com/TitanHold/PyWind.git',
-        uv: 'uv add git+https://github.com/TitanHold/PyWind.git',
-        poetry: 'poetry add git+https://github.com/TitanHold/PyWind.git',
+        pip: 'pip install pywind-css',
+        uv: 'uv add pywind-css',
+        poetry: 'poetry add pywind-css',
       };
       const installCmdEl = document.getElementById('hero-install-cmd');
       const pmTabs = [...document.querySelectorAll('.install-tab')];
