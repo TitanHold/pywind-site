@@ -30,6 +30,13 @@ Required `production` environment secrets:
 - `CLOUDFLARE_ACCOUNT_ID`
 - `CLOUDFLARE_API_TOKEN` — Cloudflare Account API Token scoped strictly to `Account -> Cloudflare Pages -> Edit`.
 
+## Pure-Static Web & Python Verifier Best Practices
+
+- **100% Pure-Static Cloudflare Pages (Zero Compute):** This site MUST stay pure static with zero `_worker.js`, zero `wrangler.*` (`wrangler.toml`, `wrangler.jsonc`, `wrangler.json`), and zero Pages Functions (`functions/`). `scripts/verify-site.py` fails immediately if any forbidden Workers/Functions path exists.
+- **Explicit Deploy Allowlist Staging:** `.github/workflows/deploy.yml` stages only explicit static allowlist files (`index.html`, `_headers`, `robots.txt` via `cp`, never denylist or full-tree uploads), enforced automatically by `scripts/verify-site.py`.
+- **CSP Hardening & Externalization Roadmap:** `_headers` enforces `default-src 'none'`, `frame-ancestors 'none'`, `script-src-attr 'none'`, `object-src 'none'`, `COOP: same-origin`, `COEP: require-corp`, `CORP: same-origin`, HSTS preload, and `X-Robots-Tag: noindex, nofollow` on `*.pages.dev`, with zero external CDNs/fonts and zero inline `on*=` event handlers. Currently `index.html` relies on LF-dependent SHA-256 inline `<script>` hashes and `style-src 'self' 'unsafe-inline'`; the target hardening step is to externalize inline `<style>` and `<script>` blocks into `assets/css/` and `assets/js/` so `_headers` drops `'unsafe-inline'` and inline script hashes (reaching strict `style-src 'self'`, `style-src-attr 'none'`, and `script-src 'self'`).
+- **HTML, CSS & Python Verification Standards:** Run `py scripts/verify-site.py` (or `python3 scripts/verify-site.py`) before every commit and keep all text files BOM-free UTF-8 with Unix LF (`\n`). Target CI quality gates add The Nu Html Checker (`vnu`) or `HTMLHint` for HTML5/ARIA validation, **Stylelint** (`stylelint-config-standard`) once CSS is externalized, **`ruff`** (`ruff check` + `ruff format --check`) for `scripts/verify-site.py`, and **`zizmor`** static workflow auditing across `.github/workflows/*.yml` (with full-SHA pinned actions and `codeql.yml` parity).
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
