@@ -56,6 +56,10 @@ jobs:
             index.html \
             _headers \
             robots.txt \
+            sitemap.xml \
+            llms.txt \
+            assets \
+            .well-known \
             "${STAGE_DIR}/"
           test ! -e "${STAGE_DIR}/README.md"
           test ! -e "${STAGE_DIR}/LICENSE"
@@ -64,6 +68,10 @@ jobs:
           test -f "${STAGE_DIR}/index.html"
           test -f "${STAGE_DIR}/_headers"
           test -f "${STAGE_DIR}/robots.txt"
+          test -f "${STAGE_DIR}/sitemap.xml"
+          test -f "${STAGE_DIR}/llms.txt"
+          test -d "${STAGE_DIR}/assets"
+          test -f "${STAGE_DIR}/.well-known/security.txt"
 
       - name: Deploy to Cloudflare Pages
         if: steps.cf-secrets.outputs.ready == 'true'

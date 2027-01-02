@@ -1,0 +1,16 @@
+# PyWind
+
+> Pure-Python rewrite of Tailwind CSS v4 (`pywind-css`), zero Node.js runtime, native `@layer` CSS output, and deterministic builds for FastAPI, Django, Flask, and FastHTML.
+
+## Links
+
+- Homepage: https://pywind.titanhold.ca/
+- Source Repository: https://github.com/TitanHold/PyWind
+- Documentation Wiki: https://github.com/TitanHold/PyWind/wiki
+- PyPI Package: https://pypi.org/project/pywind-css/
+- Security Policy: https://github.com/TitanHold/.github/blob/main/SECURITY.md
+
+## Notes
+
+- Install `pywind-css` (`pip install pywind-css` or `uv add pywind-css`), not the unrelated `pywind` package.
+- This site is pure static HTML/CSS/JS hosted on Cloudflare Pages with strict `'self'` CSP and zero third-party scripts or trackers.
